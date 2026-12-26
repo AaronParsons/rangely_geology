@@ -1,0 +1,39 @@
+id: douglas-pass
+name: Douglas Pass
+status: draft            # draft | reviewed | published
+sensitivity: public      # public | generalize | do-not-publish
+summary: >
+  SH 139 climbs the Roan Cliffs to an 8,268-ft summit through layered rocks
+  laid down in a vast Eocene lake, with long views north toward Rangely.
+description: |
+  About 50 million years ago a large lake covered much of what is now
+  northwestern Colorado and northeastern Utah. Its muds and sands became the
+  **Green River Formation**, the gray and tan layered rock you drive through on
+  the climb to Douglas Pass. The thin layers record seasons on the lake bottom,
+  and some beds are rich in kerogen ("oil shale").
+
+  The Green River Formation is world-famous for fossils of insects, plants and
+  fish. **Collecting rules depend on who manages the land. Check before you
+  pick anything up.**
+
+  *For geologists:* the pass sits on the southern flank of the Piceance Basin,
+  where SH 139 crosses the Roan Cliffs above the Book Cliffs.
+themes: [stratigraphy, fossils, energy, scenic]
+formations: [Green River Formation]
+age: Eocene
+location:
+  lat: 39.59771
+  lon: -108.80494
+  coord_method: osm-place-name    # osm-place-name | milepost | field-gps | map-digitized
+  coord_accuracy_m: 300
+access:
+  road: paved
+  notes: Pull-off at the summit (verify). Mountain road; winter closures possible.
+sources:
+  - "OpenStreetMap place name: Douglas Pass"
+  - "Wikipedia: Colorado State Highway 139 (summit elevation 8,268 ft)"
+verify:
+  - Summit pull-off location and safety
+  - Fossil collecting rules on this land (BLM vs. private)
+  - Fossil localities to mention or avoid
+last_verified: null

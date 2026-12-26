@@ -1,0 +1,32 @@
+id: kenney-reservoir
+name: Kenney Reservoir and the White River
+status: draft
+sensitivity: public
+summary: >
+  A reservoir on the White River just east of Rangely, behind Taylor Draw
+  Dam. Good for river terraces, badland slopes and a picnic.
+description: |
+  Taylor Draw Dam holds back the White River to form Kenney Reservoir, a few
+  miles east of Rangely along SH 64. The river has cut down through soft
+  shale over the last few million years. In places it left gravel-capped
+  terraces, the old valley floors, standing above today's river.
+
+  Look for gray, crumbly slopes of shale. Shale weathers into badland
+  slopes where little grows.
+themes: [landforms, scenic, recreation]
+formations: []
+age: ""
+location:
+  lat: 40.1073
+  lon: -108.71207
+  coord_method: osm-place-name
+  coord_accuracy_m: 300
+access:
+  road: paved
+  notes: Recreation area access from SH 64 (verify fees/hours with Town of Rangely).
+sources:
+  - "OpenStreetMap: Taylor Draw Dam"
+verify:
+  - Public access point and amenities
+  - Bedrock unit name in the reservoir walls
+last_verified: null

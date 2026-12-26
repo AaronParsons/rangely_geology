@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Map from '../../components/Map.astro';
+import { tours } from '../../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Driving tours">
+  <h1>Self-guided driving tours</h1>
+  <p class="lede">Each tour starts in Rangely. Download the GPX file for your GPS or phone before you go, because cell service is patchy.</p>
+  <Map />
+  <ul class="cards">
+    {tours.map((t) => (
+      <li class="card">
+        <h3><a href={`${base}/tours/${t.id}/`}>{t.name}</a></h3>
+        <p>{t.summary}</p>
+        <p class="meta">{t.duration} · {t.highway_miles_one_way} highway miles one way</p>
+      </li>
+    ))}
+  </ul>
+</Base>

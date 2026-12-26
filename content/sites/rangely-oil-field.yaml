@@ -1,0 +1,37 @@
+id: rangely-oil-field
+name: Rangely Oil Field and Anticline
+status: draft
+sensitivity: public
+summary: >
+  Rangely sits beside one of the Rocky Mountains' largest oil fields. Oil
+  is trapped in an arch of buried sandstone called the Rangely anticline.
+description: |
+  Deep below the Rangely area, sandstone layers are folded into a broad
+  arch, an **anticline**. Oil and gas moving upward through the rocks
+  collected at the top of the arch, sealed in by shale above. Wells have
+  produced oil here for about a century, and the field shaped the town's
+  history.
+
+  At the surface you mostly see younger rocks. Look for gray shale slopes
+  and the pumpjacks scattered across the valley.
+
+  *For geologists:* the main reservoir is the Pennsylvanian–Permian Weber
+  Sandstone (verify).
+themes: [structure, energy, history]
+formations: [Weber Sandstone]
+age: Pennsylvanian–Permian (reservoir)
+location:
+  lat: 40.08748
+  lon: -108.80483
+  coord_method: osm-place-name
+  coord_accuracy_m: 1500
+access:
+  road: paved
+  notes: View from public roads only. Oil-field leases and roads are private or restricted.
+sources:
+  - "OpenStreetMap: Rangely"
+verify:
+  - Reservoir formation and discovery history (CGS / RMAG sources)
+  - A safe public viewpoint over the field
+  - Local museum or interpretive sign to link to
+last_verified: null

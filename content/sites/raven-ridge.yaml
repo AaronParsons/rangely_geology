@@ -1,0 +1,33 @@
+id: raven-ridge
+name: Raven Ridge
+status: draft
+sensitivity: public
+summary: >
+  A long hogback northwest of Rangely made of tilted rock layers, easy to
+  read from the highway on the drive toward Dinosaur.
+description: |
+  A **hogback** is a sharp ridge made of a tilted, erosion-resistant rock layer.
+  Softer layers on either side wear away faster, and the hard layer stands up
+  as a ridge. Raven Ridge records the edge of the Uinta Basin, where layers
+  bend down into the basin.
+
+  Watch the ridge as you drive. The tilt of the layers stays the same for
+  miles.
+themes: [structure, landforms, scenic]
+formations: []
+age: ""
+location:
+  lat: 40.17018
+  lon: -109.04348
+  coord_method: osm-place-name
+  coord_accuracy_m: 3000
+access:
+  road: paved
+  notes: Best viewed from SH 64 or US 40 (identify a safe pull-off).
+sources:
+  - "OpenStreetMap: Raven Ridge"
+verify:
+  - Formations forming the ridge crest
+  - Special designations (BLM ACEC?) and rules
+  - Best viewpoint and milepost
+last_verified: null

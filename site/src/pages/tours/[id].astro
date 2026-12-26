@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Map from '../../components/Map.astro';
+import { tours, siteById, type Tour } from '../../lib/data';
+
+export function getStaticPaths() {
+  return tours.map((t) => ({ params: { id: t.id }, props: { tour: t } }));
+}
+const { tour } = Astro.props as { tour: Tour };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const stops = tour.stops.map((id) => siteById[id]).filter(Boolean);
+---
+<Base title={tour.name} description={tour.summary}>
+  <p class="meta"><a href={`${base}/tours/`}>← All tours</a></p>
+  <h1>{tour.name}</h1>
+  <p class="lede">{tour.summary}</p>
+  {tour.status !== 'published' && <div class="draft-box"><strong>Draft tour:</strong> stops and mileages are not yet field-verified.</div>}
+  <p class="meta">{tour.duration} · {tour.highway_miles_one_way} highway miles one way</p>
+  <p>
+    <a class="button" href={`${base}/tours/${tour.id}.gpx`} download>Download GPX</a>
+    <button class="button secondary" onclick="window.print()">Print this tour</button>
+  </p>
+  <Map siteIds={tour.stops} tourIds={[tour.id]} id="tour-map" />
+  <h2>Stops</h2>
+  <ol class="stops">
+    {stops.map((s) => (
+      <li>
+        <strong><a href={`${base}/sites/${s.id}/`}>{s.name}</a></strong>
+        {s.highway && <span class="meta"> · {s.highway.highway}, near mile {s.highway.milepost}</span>}
+        <div>{s.summary}</div>
+      </li>
+    ))}
+  </ol>
+  <h2>Services</h2>
+  <p>{tour.services}</p>
+  <div class="notice">Pull completely off the highway to stop. Carry water and a paper map, and tell someone your route.</div>
+</Base>

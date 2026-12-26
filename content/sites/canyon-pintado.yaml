@@ -1,0 +1,35 @@
+id: canyon-pintado
+name: Canyon Pintado National Historic District
+status: draft
+sensitivity: generalize   # rock-art district: publish only BLM-approved, developed sites
+summary: >
+  A valley along Douglas Creek south of Rangely with rock art made by
+  Fremont and Ute peoples on sandstone walls, at interpreted stops along SH 139.
+description: |
+  Canyon Pintado ("painted canyon") follows Douglas Creek along SH 139. Its
+  sandstone cliffs hold painted and pecked rock art. Several sites have been
+  developed for visitors with pull-offs and signs.
+
+  **Please protect these sites.** Do not touch the panels, chalk or trace
+  them, or climb on the rock. Visit only the signed, developed sites.
+
+  *Geology:* the canyon walls are sandstone and mudstone layers from ancient
+  rivers and lake shores. Their smooth, varnished faces made good canvases.
+themes: [cultural, landforms, scenic]
+formations: []
+age: ""
+location:
+  lat: 39.94804
+  lon: -108.76045
+  coord_method: osm-place-name
+  coord_accuracy_m: 2000
+access:
+  road: paved
+  notes: Developed sites with pull-offs along SH 139 (verify list with BLM White River Field Office).
+sources:
+  - "OpenStreetMap: Canyon Pintado (historic district)"
+verify:
+  - Which developed sites BLM wants promoted, and their mileposts
+  - Cultural affiliation wording (review with BLM archaeologist)
+  - Formation names of the canyon walls
+last_verified: null

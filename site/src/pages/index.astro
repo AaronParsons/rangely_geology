@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Map from '../components/Map.astro';
+import { sites, tours, THEME_LABELS } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const themes = [...new Set(sites.flatMap((s) => s.themes))].sort();
+---
+<Base title="Explore the geology around Rangely">
+  <h1>Explore the rocks around Rangely</h1>
+  <p class="lede">
+    Ancient lakes, folded oil-bearing rock, rock-art canyons and the gateway to Dinosaur National Monument.
+    Click a stop on the map, or follow one of our self-guided driving tours.
+  </p>
+
+  <div class="chips" role="group" aria-label="Filter stops by theme">
+    <button class="chip" aria-pressed="true" data-theme="">All</button>
+    {themes.map((t) => <button class="chip" aria-pressed="false" data-theme={t}>{THEME_LABELS[t] ?? t}</button>)}
+  </div>
+
+  <Map />
+
+  <h2>Driving tours</h2>
+  <ul class="cards">
+    {tours.map((t) => (
+      <li class="card">
+        <h3><a href={`${base}/tours/${t.id}/`}>{t.name}</a></h3>
+        <p>{t.summary}</p>
+        <p class="meta">{t.duration} · {t.highway_miles_one_way} highway miles one way · {t.stops.length} stops</p>
+      </li>
+    ))}
+  </ul>
+
+  <h2>All stops</h2>
+  <ul class="cards" id="site-list">
+    {sites.map((s) => (
+      <li class="card" data-themes={s.themes.join(' ')} data-id={s.id}>
+        <h3><a href={`${base}/sites/${s.id}/`}>{s.name}</a></h3>
+        {s.status !== 'published' && <span class="badge draft">Draft</span>}
+        <p>{s.summary}</p>
+        <p class="meta">
+          {s.highway ? `${s.highway.highway}, near mile ${s.highway.milepost}` : 'Off-highway'}
+          {s.themes.length > 0 && ` · ${s.themes.map((t) => THEME_LABELS[t] ?? t).join(', ')}`}
+        </p>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const cards = document.querySelectorAll<HTMLElement>('#site-list .card');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      const theme = chip.dataset.theme;
+      const ids: string[] = [];
+      cards.forEach((card) => {
+        const show = !theme || card.dataset.themes!.split(' ').includes(theme);
+        card.hidden = !show;
+        if (show) ids.push(card.dataset.id!);
+      });
+      window.dispatchEvent(new CustomEvent('sitefilter', { detail: theme ? ids : null }));
+    }),
+  );
+</script>

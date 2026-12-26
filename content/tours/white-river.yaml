@@ -1,0 +1,13 @@
+id: white-river
+name: White River Valley
+status: draft
+summary: >
+  A short drive east of Rangely on SH 64 to Kenney Reservoir: river
+  terraces, shale badlands and a picnic stop.
+duration: 1–2 hours
+start: rangely-oil-field
+end: kenney-reservoir
+route:
+  - {state: CO, route: "64"}
+stops: [rangely-oil-field, kenney-reservoir]
+services: "Everything in Rangely."

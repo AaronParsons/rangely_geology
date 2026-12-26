@@ -1,0 +1,29 @@
+id: cathedral-bluffs
+name: Cathedral Bluffs
+status: draft
+sensitivity: public
+summary: >
+  A long escarpment of pale cliffs east of SH 139, carved from lake and
+  river deposits on the western edge of the Piceance Basin.
+description: |
+  Cathedral Bluffs rises east of the Douglas Creek valley. Erosion has
+  sculpted the cliff into buttresses and spires, the "cathedrals." The
+  layers are the same lake-bottom and river rocks seen at Douglas Pass,
+  exposed here in a long wall.
+themes: [landforms, stratigraphy, scenic]
+formations: []
+age: ""
+location:
+  lat: 39.85331
+  lon: -108.61454
+  coord_method: osm-place-name
+  coord_accuracy_m: 3000
+access:
+  road: unknown
+  notes: Likely viewed from SH 139 or county roads (verify a viewpoint).
+sources:
+  - "OpenStreetMap: Cathedral Bluffs"
+verify:
+  - Viewpoint and access road
+  - Formations exposed
+last_verified: null

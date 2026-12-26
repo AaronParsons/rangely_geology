@@ -1,0 +1,13 @@
+id: douglas-pass-drive
+name: "Rock Art and an Ancient Lake: Rangely to Douglas Pass"
+status: draft
+summary: >
+  South from Rangely on SH 139 through Canyon Pintado's rock-art valley and
+  up to Douglas Pass, through the layers of a 50-million-year-old lake.
+duration: Half day (about 4 hours round trip with stops)
+start: rangely-oil-field
+end: douglas-pass
+route:
+  - {state: CO, route: "139", to_mp: 72.0}   # SH 139 ends at SH 64 in Rangely (mp 72.0); other end from the stops
+stops: [rangely-oil-field, canyon-pintado, cathedral-bluffs, douglas-pass]
+services: "Fuel, food and lodging in Rangely. No services on SH 139 until Loma/Fruita."

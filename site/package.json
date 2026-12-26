@@ -1,0 +1,17 @@
+{
+  "name": "rangely-geology-trails",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "data": "python3 ../scripts/build_site_data.py",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.18.2",
+    "maplibre-gl": "^6.23.1",
+    "marked": "^18.4.4"
+  }
+}

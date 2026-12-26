@@ -1,0 +1,65 @@
+---
+import { marked } from 'marked';
+import Base from '../../layouts/Base.astro';
+import Map from '../../components/Map.astro';
+import { sites, tours, landRules, directionsUrl, THEME_LABELS, type Site } from '../../lib/data';
+
+export function getStaticPaths() {
+  return sites.map((s) => ({ params: { id: s.id }, props: { site: s } }));
+}
+const { site } = Astro.props as { site: Site };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const html = marked.parse(site.description) as string;
+const inTours = tours.filter((t) => t.stops.includes(site.id));
+// Mapped units: drop generic sub-unit labels ("Lower Part") and duplicates; keep the first two
+const geology = site.mapped_geology
+  .filter((g) => !/^(lower|upper|middle) part$/i.test(g.name.trim()))
+  .filter((g, i, a) => a.findIndex((x) => x.name.toLowerCase() === g.name.toLowerCase()) === i)
+  .slice(0, 2);
+---
+<Base title={site.name} description={site.summary}>
+  <p class="meta"><a href={`${base}/`}>← All stops</a></p>
+  <h1>{site.name}</h1>
+  <p class="lede">{site.summary}</p>
+
+  {site.status !== 'published' && (
+    <div class="draft-box">
+      <strong>Draft: not yet verified.</strong> Still to check:
+      <ul>{site.verify.map((v) => <li>{v}</li>)}</ul>
+    </div>
+  )}
+
+  <div class="two-col">
+    <div>
+      <Fragment set:html={html} />
+
+      <h2>Visiting</h2>
+      <a class="button" href={directionsUrl(site)} rel="noopener">Directions</a>
+      {site.approximate_location && <p class="meta">The map shows an approximate location. Follow signs to the developed site.</p>}
+      {site.access.notes && <p>{site.access.notes}</p>}
+      <div class="notice">
+        <ul>{landRules(site).map((r) => <li>{r}</li>)}</ul>
+      </div>
+      {site.links.length > 0 && (
+        <p>{site.links.map((l) => <a class="button secondary" href={l.url} rel="noopener">{l.label}</a>)}</p>
+      )}
+      {inTours.length > 0 && (
+        <p>On the tour{inTours.length > 1 ? 's' : ''}: {inTours.map((t, i) => (
+          <>{i > 0 && ', '}<a href={`${base}/tours/${t.id}/`}>{t.name}</a></>
+        ))}</p>
+      )}
+    </div>
+    <div>
+      <Map siteIds={[site.id]} tourIds={inTours.map((t) => t.id)} small id="site-map" />
+      <dl class="facts">
+        {site.highway && <><dt>Highway</dt><dd>{site.highway.highway}, near mile {site.highway.milepost}</dd></>}
+        <dt>Road</dt><dd>{site.access.road ?? 'unknown'}</dd>
+        {site.formations.length > 0 && <><dt>Rocks</dt><dd>{site.formations.join(', ')}{site.age && ` (${site.age})`}</dd></>}
+        {geology.length > 0 && <><dt>Geologic map</dt><dd>{geology.map((g) => <div>{g.name} <span class="meta">({g.age})</span></div>)}</dd></>}
+        <dt>Land</dt><dd>{site.land?.agency ?? 'unknown'}</dd>
+        <dt>Themes</dt><dd>{site.themes.map((t) => THEME_LABELS[t] ?? t).join(', ')}</dd>
+      </dl>
+      <p class="meta">Sources: {site.sources.join('; ')}</p>
+    </div>
+  </div>
+</Base>

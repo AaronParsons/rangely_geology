@@ -1,0 +1,34 @@
+id: dinosaur-gateway
+name: "Dinosaur, Colorado: Gateway to Dinosaur National Monument"
+status: draft
+sensitivity: public
+summary: >
+  The small town of Dinosaur on US 40 is the Colorado gateway to Dinosaur
+  National Monument's canyon country, 18 miles from Rangely.
+description: |
+  From Dinosaur, Harpers Corner Road climbs north into the Colorado side of
+  Dinosaur National Monument. It leads to overlooks above the canyons of
+  the Green and Yampa rivers, where the Uinta Mountains' uplift exposes
+  rocks spanning more than a billion years.
+
+  The monument's famous dinosaur bone wall (Quarry Exhibit Hall) is on the
+  **Utah** side near Jensen, about 30 miles west on US 40.
+themes: [stratigraphy, fossils, scenic]
+formations: []
+age: ""
+location:
+  lat: 40.24291
+  lon: -109.00925
+  coord_method: osm-place-name
+  coord_accuracy_m: 1000
+access:
+  road: paved
+  notes: Monument fees and seasonal road status at nps.gov/dino.
+links:
+  - {label: "Dinosaur National Monument (NPS)", url: "https://www.nps.gov/dino/"}
+sources:
+  - "OpenStreetMap: Dinosaur, CO"
+verify:
+  - Distance and road names (Rangely–Dinosaur ~18 mi via SH 64)
+  - Canyon Area Visitor Center location and hours
+last_verified: null

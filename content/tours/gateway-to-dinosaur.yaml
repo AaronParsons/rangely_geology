@@ -1,0 +1,13 @@
+id: gateway-to-dinosaur
+name: Gateway to Dinosaur
+status: draft
+summary: >
+  Northwest from Rangely on SH 64 past Raven Ridge to the town of Dinosaur
+  and the Colorado entrance of Dinosaur National Monument.
+duration: 2 hours to a full day (with the monument)
+start: rangely-oil-field
+end: dinosaur-gateway
+route:
+  - {state: CO, route: "64"}
+stops: [rangely-oil-field, raven-ridge, dinosaur-gateway]
+services: "Fuel and food in Rangely and Dinosaur."

@@ -147,8 +147,10 @@ Keep it **static, cheap and low-maintenance**, so a small town can host it for y
 - [ ] Download CDOT Local Roads and BLM surface management (land status) for Rio Blanco and Garfield counties.
 - [ ] Get **detailed local geologic maps** for the Rangely corridors (see §7a). The statewide 1:500,000 maps are only a first pass.
 - [ ] Find and acquire road logs covering SH 64, SH 139 and US 40 (see the content gap in §3).
-- [ ] Build the site schema and a validation script (required fields, coordinates inside the study area, sensitivity flag set).
-- [ ] Draft 15–25 candidate sites in the spreadsheet.
+- [x] Site/tour schema as YAML in `content/`. The validator and exporter (`scripts/build_site_data.py`) enforce §4: `do-not-publish` is never exported, `generalize` is snapped to the nearest whole milepost and coarsened, and `published` requires verification.
+- [x] Enrichment (`scripts/enrich_sites.py`) adds the nearest highway and milepost, BLM land manager and ACEC, and the mapped geologic unit for each site.
+- [ ] Draft 15–25 candidate sites. **7 drafted** (Douglas Pass, Canyon Pintado, Cathedral Bluffs, Rangely oil field, Kenney Reservoir, Raven Ridge, Dinosaur gateway), with coordinates from OpenStreetMap place names.
+- [ ] Resolve the enrichment warnings: Douglas Pass, Rangely and Cathedral Bluffs points fall on private/unknown land; Raven Ridge and Kenney Reservoir are inside BLM ACECs; Cathedral Bluffs has no highway within 5 km.
 
 ### 7a. Position checking against geologic maps
 
@@ -184,12 +186,13 @@ Idea: check each geocoded point by comparing the formation named in the road log
 - [ ] Show the mapped unit on each website site page ("Rocks at this stop").
 
 ### Phase 2: MVP website (4–6 weeks)
-- [ ] Map page: clustered markers, filters by theme and access type, a popup with summary and photo, and a link to the site page.
-- [ ] Site pages: description, photos, "Get directions" (hands off to the phone's maps app), land rules, sources.
-- [ ] 2–3 tours with ordered stops, route line, mileage between stops, and printable PDF and GPX downloads.
-- [ ] Mobile-first layout; list view; basic accessibility pass.
-- [ ] "Plan your visit" page: Rangely lodging, food, fuel and events (Chamber content), safety, Leave No Trace.
-- [ ] Deploy to a staging URL for Chamber review.
+- [x] Map page: markers, theme filters, popups linking to site pages, tour lines, and a geologic-map overlay toggle. *Still to do: access-type filter, photos in popups, marker clustering once there are enough sites.*
+- [x] Site pages: description, "Directions" (hands off to Google Maps), land rules by agency/ACEC, mapped geology, sources, and a draft checklist. *Photos still to come.*
+- [x] 3 draft tours with ordered stops, route lines from CDOT milepoints, GPX download and a print button. *Still to do: mileage between stops, print stylesheet/PDF.*
+- [x] Mobile-first layout and list view (checked at 390 px and 1280 px in headless Chromium). *Accessibility audit still to do.*
+- [x] "Plan your visit" page: safety, collecting rules, Leave No Trace. *Waiting on Chamber content: lodging, food, fuel, events.*
+- [ ] Deploy to a staging URL for Chamber review (GitHub Pages or Netlify). Needs your choice of host.
+- [ ] Upgrade Node (≥ 22.23.4) and Astro 5 → 7 to clear the `npm audit` advisories before launch.
 
 ### Phase 3: Field verification & content polish (3–4 weeks, in parallel with Phase 2)
 - [ ] Drive every tour: confirm pull-offs, mileposts, GPS, photos, signage and cell coverage.
@@ -253,12 +256,16 @@ scripts/
   parse_road_log.py         ← extract entries from column-style road-log text
   geocode_log.py            ← anchored cumulative mileage → milepost → lat/lon
   check_geology.py          ← compare each point with mapped geologic units
+  enrich_sites.py           ← add milepost, land status, ACEC and mapped geology to sites
+  build_site_data.py        ← validate content, apply publishing rules, export GeoJSON for the site
   build_workbook.py         ← rebuild the spreadsheet
   (planned) validate_sites.py, export_geojson.py
 test_cases/                 ← end-to-end pipeline tests with results (source text not for publication)
 cache/                      ← geologic-map API lookups (rebuildable)
-content/                    ← (planned) sites/ and tours/ source data, photos
-site/                       ← (planned) website source
+content/
+  sites/*.yaml, tours/*.yaml ← human-written site and tour content
+  generated/site_facts.json ← machine-derived facts (enrich_sites.py)
+site/                       ← Astro + MapLibre website (see site/README.md)
 ```
 
 ---
@@ -281,4 +288,6 @@ site/                       ← (planned) website source
 | 2026-12-25 | Use CDOT/UDOT official 0.1-mile milepoint layers to geocode road-log entries | Free, authoritative and statewide; matches how road logs reference highways |
 | 2026-12-25 | Recommend a static site plus MapLibre | Low cost, low maintenance, works offline, no vendor lock-in |
 | 2026-12-25 | Check positions against geologic maps (Macrostrat + UGS 1:24k first; local CGS/USGS maps next) | An independent check on geocoding. Generic sources (as in Flyover Country) are a first pass; detailed local maps are needed for Rangely |
+| 2026-12-25 | Content as one YAML file per site/tour; machine facts kept separately in `content/generated/` | Readable diffs and easy hand-editing. Generated facts never overwrite human text |
+| 2026-12-25 | Astro 5 + MapLibre 6 + OpenFreeMap basemap + Macrostrat overlay | Static, no API keys or per-load fees. Astro 5 is pinned until Node is upgraded |
 | 2026-12-25 | First test case: UGS OFR-181 on US 6 (Utah) | No free road log for the Rangely corridors found yet. It is free, on one highway, has a two-way mileage check, and crosses many units |

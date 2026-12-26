@@ -1,0 +1,119 @@
+---
+/**
+ * Interactive map: site markers, tour lines, optional geologic-map overlay.
+ * Props:
+ *   siteIds  - which sites to show (default: all)
+ *   tourIds  - which tour lines to show (default: all)
+ *   small    - compact height for detail pages
+ */
+import { sitesGeoJSON, toursGeoJSON } from '../lib/data';
+interface Props { siteIds?: string[]; tourIds?: string[]; small?: boolean; id?: string }
+const { siteIds, tourIds, small = false, id = 'map' } = Astro.props;
+const sites = {
+  ...sitesGeoJSON,
+  features: sitesGeoJSON.features.filter((f: any) => !siteIds || siteIds.includes(f.properties.id)),
+};
+const tours = {
+  ...toursGeoJSON,
+  features: toursGeoJSON.features.filter((f: any) => !tourIds || tourIds.includes(f.properties.id)),
+};
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div>
+  <label class="legend-toggle"><input type="checkbox" data-geology-toggle={id} /> Show geologic map</label>
+  <div
+    id={id}
+    class:list={['map', { small }]}
+    data-map
+    data-sites={JSON.stringify(sites)}
+    data-tours={JSON.stringify(tours)}
+    data-base={base}
+    role="region"
+    aria-label="Map of geology sites"
+  ></div>
+</div>
+
+<script>
+  import * as maplibregl from 'maplibre-gl';
+  // MapLibre 6 ships its worker as a separate ES module; let Vite bundle it and tell MapLibre where it is.
+  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+  maplibregl.setWorkerUrl(workerUrl);
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-map]')) {
+    const sites = JSON.parse(el.dataset.sites!);
+    const tours = JSON.parse(el.dataset.tours!);
+    const base = el.dataset.base ?? '';
+
+    const map = new maplibregl.Map({
+      container: el,
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      center: [-108.8, 40.0],
+      zoom: 8,
+      cooperativeGestures: true,
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+    map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: true }));
+    map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }));
+
+    const toggle = document.querySelector<HTMLInputElement>(`[data-geology-toggle="${el.id}"]`);
+    map.on('load', () => {
+      // Geologic map overlay (Macrostrat composite of state/USGS maps), off by default
+      map.addSource('geology', {
+        type: 'raster', tiles: ['https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png'], tileSize: 256,
+        attribution: 'Geology © <a href="https://macrostrat.org">Macrostrat</a>',
+      });
+      map.addLayer({ id: 'geology', type: 'raster', source: 'geology', paint: { 'raster-opacity': 0.55 },
+        layout: { visibility: toggle?.checked ? 'visible' : 'none' } });
+
+      map.addSource('tours', { type: 'geojson', data: tours });
+      map.addLayer({ id: 'tour-casing', type: 'line', source: 'tours',
+        paint: { 'line-color': '#fff', 'line-width': 7, 'line-opacity': 0.8 } });
+      map.addLayer({ id: 'tour-lines', type: 'line', source: 'tours',
+        paint: { 'line-color': '#3f6b5c', 'line-width': 4 } });
+
+      map.addSource('sites', { type: 'geojson', data: sites });
+      map.addLayer({ id: 'site-halo', type: 'circle', source: 'sites',
+        filter: ['==', ['get', 'approximate_location'], true],
+        paint: { 'circle-radius': 18, 'circle-color': '#a4472a', 'circle-opacity': 0.15,
+                 'circle-stroke-color': '#a4472a', 'circle-stroke-width': 1 } });
+      map.addLayer({ id: 'site-points', type: 'circle', source: 'sites',
+        paint: { 'circle-radius': 8, 'circle-color': '#a4472a', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
+      map.addLayer({ id: 'site-labels', type: 'symbol', source: 'sites',
+        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 12, 'text-max-width': 12,
+                  'text-variable-anchor': ['top', 'bottom', 'left', 'right'], 'text-radial-offset': 1.1,
+                  'text-justify': 'auto' },
+        paint: { 'text-color': '#2b2420', 'text-halo-color': '#fff', 'text-halo-width': 1.5 } });
+
+      // fit to data
+      const b = new maplibregl.LngLatBounds();
+      for (const f of sites.features) b.extend(f.geometry.coordinates);
+      for (const f of tours.features) for (const line of f.geometry.coordinates) for (const c of line) b.extend(c);
+      if (!b.isEmpty()) map.fitBounds(b, { padding: 50, maxZoom: 12, duration: 0 });
+
+      map.on('click', 'site-points', (e) => {
+        const p = e.features![0].properties as any;
+        const approx = p.approximate_location ? '<p class="meta">Approximate location</p>' : '';
+        new maplibregl.Popup({ offset: 10 })
+          .setLngLat((e.features![0].geometry as any).coordinates)
+          .setHTML(`<strong>${esc(p.name)}</strong><p>${esc(p.summary)}</p>${approx}
+                    <a href="${base}/sites/${p.id}/">More about this stop →</a>`)
+          .addTo(map);
+      });
+      map.on('mouseenter', 'site-points', () => (map.getCanvas().style.cursor = 'pointer'));
+      map.on('mouseleave', 'site-points', () => (map.getCanvas().style.cursor = ''));
+    });
+
+    // geology toggle (state is also applied when the map finishes loading)
+    toggle?.addEventListener('change', () =>
+      map.getLayer('geology') && map.setLayoutProperty('geology', 'visibility', toggle.checked ? 'visible' : 'none'));
+
+    // theme filter events from the page: detail = list of site ids to show, or null for all
+    window.addEventListener('sitefilter', (ev: Event) => {
+      const ids = (ev as CustomEvent<string[] | null>).detail;
+      const filter: any = ids ? ['in', ['get', 'id'], ['literal', ids]] : null;
+      for (const layer of ['site-points', 'site-labels']) map.getLayer(layer) && map.setFilter(layer, filter);
+    });
+  }
+</script>

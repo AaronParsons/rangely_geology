@@ -1,0 +1,479 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -108.77,
+     39.95
+    ]
+   },
+   "properties": {
+    "id": "canyon-pintado",
+    "name": "Canyon Pintado National Historic District",
+    "status": "draft",
+    "summary": "A valley along Douglas Creek south of Rangely with rock art made by Fremont and Ute peoples on sandstone walls, at interpreted stops along SH 139.",
+    "description": "Canyon Pintado (\"painted canyon\") follows Douglas Creek along SH 139. Its\nsandstone cliffs hold painted and pecked rock art. Several sites have been\ndeveloped for visitors with pull-offs and signs.\n\n**Please protect these sites.** Do not touch the panels, chalk or trace\nthem, or climb on the rock. Visit only the signed, developed sites.\n\n*Geology:* the canyon walls are sandstone and mudstone layers from ancient\nrivers and lake shores. Their smooth, varnished faces made good canvases.\n",
+    "themes": [
+     "cultural",
+     "landforms",
+     "scenic"
+    ],
+    "formations": [],
+    "age": "",
+    "access": {
+     "road": "paved",
+     "notes": "Developed sites with pull-offs along SH 139 (verify list with BLM White River Field Office)."
+    },
+    "links": [],
+    "sources": [
+     "OpenStreetMap: Canyon Pintado (historic district)"
+    ],
+    "verify": [
+     "Which developed sites BLM wants promoted, and their mileposts",
+     "Cultural affiliation wording (review with BLM archaeologist)",
+     "Formation names of the canyon walls"
+    ],
+    "approximate_location": true,
+    "coord_method": "osm-place-name",
+    "highway": {
+     "state": "CO",
+     "highway": "SH 139",
+     "milepost": 62
+    },
+    "land": {
+     "agency": "Bureau of Land Management",
+     "agency_code": "BLM",
+     "unit": "Bureau of Land Management CO"
+    },
+    "blm_acec": [],
+    "mapped_geology": [
+     {
+      "age": "Cretaceous - Cretaceous",
+      "lith": "clastic; sandstone; shale; coal (minor)",
+      "name": "Lower part of the Mesaverde Group",
+      "source": "128"
+     },
+     {
+      "age": "Quaternary - Quaternary",
+      "lith": "Major:{unconsolidated alluvium}",
+      "name": "Modern alluvium",
+      "source": "133"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -108.61454,
+     39.85331
+    ]
+   },
+   "properties": {
+    "id": "cathedral-bluffs",
+    "name": "Cathedral Bluffs",
+    "status": "draft",
+    "summary": "A long escarpment of pale cliffs east of SH 139, carved from lake and river deposits on the western edge of the Piceance Basin.",
+    "description": "Cathedral Bluffs rises east of the Douglas Creek valley. Erosion has\nsculpted the cliff into buttresses and spires, the \"cathedrals.\" The\nlayers are the same lake-bottom and river rocks seen at Douglas Pass,\nexposed here in a long wall.\n",
+    "themes": [
+     "landforms",
+     "stratigraphy",
+     "scenic"
+    ],
+    "formations": [],
+    "age": "",
+    "access": {
+     "road": "unknown",
+     "notes": "Likely viewed from SH 139 or county roads (verify a viewpoint)."
+    },
+    "links": [],
+    "sources": [
+     "OpenStreetMap: Cathedral Bluffs"
+    ],
+    "verify": [
+     "Viewpoint and access road",
+     "Formations exposed"
+    ],
+    "approximate_location": false,
+    "coord_method": "osm-place-name",
+    "highway": null,
+    "land": {
+     "agency": "Private or unknown",
+     "agency_code": "PVT",
+     "unit": null
+    },
+    "blm_acec": [],
+    "mapped_geology": [
+     {
+      "age": "Tertiary - Tertiary",
+      "lith": "sedimentary; carbonate; marlstone; siltstone; oil shale",
+      "name": "Parachute Creek Member of the Green River Formation",
+      "source": "128"
+     },
+     {
+      "age": "Paleogene - Neogene",
+      "lith": "marlstone, shale, siltstone",
+      "name": "Parachute Creek Member",
+      "source": "492"
+     },
+     {
+      "age": "Eocene - Eocene",
+      "lith": "Major:{shale,oil shale}, Minor:{marlstone,siltstone}",
+      "name": "Green River Fm--Parachute Creek Member",
+      "source": "133"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -109.00925,
+     40.24291
+    ]
+   },
+   "properties": {
+    "id": "dinosaur-gateway",
+    "name": "Dinosaur, Colorado: Gateway to Dinosaur National Monument",
+    "status": "draft",
+    "summary": "The small town of Dinosaur on US 40 is the Colorado gateway to Dinosaur National Monument's canyon country, 18 miles from Rangely.",
+    "description": "From Dinosaur, Harpers Corner Road climbs north into the Colorado side of\nDinosaur National Monument. It leads to overlooks above the canyons of\nthe Green and Yampa rivers, where the Uinta Mountains' uplift exposes\nrocks spanning more than a billion years.\n\nThe monument's famous dinosaur bone wall (Quarry Exhibit Hall) is on the\n**Utah** side near Jensen, about 30 miles west on US 40.\n",
+    "themes": [
+     "stratigraphy",
+     "fossils",
+     "scenic"
+    ],
+    "formations": [],
+    "age": "",
+    "access": {
+     "road": "paved",
+     "notes": "Monument fees and seasonal road status at nps.gov/dino."
+    },
+    "links": [
+     {
+      "label": "Dinosaur National Monument (NPS)",
+      "url": "https://www.nps.gov/dino/"
+     }
+    ],
+    "sources": [
+     "OpenStreetMap: Dinosaur, CO"
+    ],
+    "verify": [
+     "Distance and road names (Rangely\u2013Dinosaur ~18 mi via SH 64)",
+     "Canyon Area Visitor Center location and hours"
+    ],
+    "approximate_location": false,
+    "coord_method": "osm-place-name",
+    "highway": {
+     "state": "CO",
+     "highway": "SH 64",
+     "milepost": 0.2
+    },
+    "land": {
+     "agency": "Private or unknown",
+     "agency_code": "PVT",
+     "unit": null
+    },
+    "blm_acec": [],
+    "mapped_geology": [
+     {
+      "age": "Holocene - Holocene",
+      "lith": "",
+      "name": "mixed alluvium and eolian deposits",
+      "source": "56"
+     },
+     {
+      "age": "Cretaceous - Cretaceous",
+      "lith": "shale, sandstone",
+      "name": "Mancos Shale",
+      "source": "492"
+     },
+     {
+      "age": "Early Cretaceous - Late Cretaceous",
+      "lith": "Major:{shale,sandstone}",
+      "name": "Mancos Shale",
+      "source": "133"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -108.80494,
+     39.59771
+    ]
+   },
+   "properties": {
+    "id": "douglas-pass",
+    "name": "Douglas Pass",
+    "status": "draft",
+    "summary": "SH 139 climbs the Roan Cliffs to an 8,268-ft summit through layered rocks laid down in a vast Eocene lake, with long views north toward Rangely.",
+    "description": "About 50 million years ago a large lake covered much of what is now\nnorthwestern Colorado and northeastern Utah. Its muds and sands became the\n**Green River Formation**, the gray and tan layered rock you drive through on\nthe climb to Douglas Pass. The thin layers record seasons on the lake bottom,\nand some beds are rich in kerogen (\"oil shale\").\n\nThe Green River Formation is world-famous for fossils of insects, plants and\nfish. **Collecting rules depend on who manages the land. Check before you\npick anything up.**\n\n*For geologists:* the pass sits on the southern flank of the Piceance Basin,\nwhere SH 139 crosses the Roan Cliffs above the Book Cliffs.\n",
+    "themes": [
+     "stratigraphy",
+     "fossils",
+     "energy",
+     "scenic"
+    ],
+    "formations": [
+     "Green River Formation"
+    ],
+    "age": "Eocene",
+    "access": {
+     "road": "paved",
+     "notes": "Pull-off at the summit (verify). Mountain road; winter closures possible."
+    },
+    "links": [],
+    "sources": [
+     "OpenStreetMap place name: Douglas Pass",
+     "Wikipedia: Colorado State Highway 139 (summit elevation 8,268 ft)"
+    ],
+    "verify": [
+     "Summit pull-off location and safety",
+     "Fossil collecting rules on this land (BLM vs. private)",
+     "Fossil localities to mention or avoid"
+    ],
+    "approximate_location": false,
+    "coord_method": "osm-place-name",
+    "highway": {
+     "state": "CO",
+     "highway": "SH 139",
+     "milepost": 34.9
+    },
+    "land": {
+     "agency": "Private or unknown",
+     "agency_code": "PVT",
+     "unit": null
+    },
+    "blm_acec": [],
+    "mapped_geology": [
+     {
+      "age": "Tertiary - Tertiary",
+      "lith": "sedimentary; clastic; sandstone; siltstone",
+      "name": "Douglas Creek Member of the Green River Formation",
+      "source": "128"
+     },
+     {
+      "age": "Eocene - Eocene",
+      "lith": "Major:{shale,sandstone,marlstone}, Minor:{limestone}",
+      "name": "Green River Fm--Lower Part",
+      "source": "133"
+     },
+     {
+      "age": "Paleogene - Neogene",
+      "lith": "limestone, marlstone, sandstone, shale",
+      "name": "Lower Part",
+      "source": "492"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -108.71207,
+     40.1073
+    ]
+   },
+   "properties": {
+    "id": "kenney-reservoir",
+    "name": "Kenney Reservoir and the White River",
+    "status": "draft",
+    "summary": "A reservoir on the White River just east of Rangely, behind Taylor Draw Dam. Good for river terraces, badland slopes and a picnic.",
+    "description": "Taylor Draw Dam holds back the White River to form Kenney Reservoir, a few\nmiles east of Rangely along SH 64. The river has cut down through soft\nshale over the last few million years. In places it left gravel-capped\nterraces, the old valley floors, standing above today's river.\n\nLook for gray, crumbly slopes of shale. Shale weathers into badland\nslopes where little grows.\n",
+    "themes": [
+     "landforms",
+     "scenic",
+     "recreation"
+    ],
+    "formations": [],
+    "age": "",
+    "access": {
+     "road": "paved",
+     "notes": "Recreation area access from SH 64 (verify fees/hours with Town of Rangely)."
+    },
+    "links": [],
+    "sources": [
+     "OpenStreetMap: Taylor Draw Dam"
+    ],
+    "verify": [
+     "Public access point and amenities",
+     "Bedrock unit name in the reservoir walls"
+    ],
+    "approximate_location": false,
+    "coord_method": "osm-place-name",
+    "highway": {
+     "state": "CO",
+     "highway": "SH 64",
+     "milepost": 23.8
+    },
+    "land": {
+     "agency": "Bureau of Land Management",
+     "agency_code": "BLM",
+     "unit": "Bureau of Land Management CO"
+    },
+    "blm_acec": [
+     "White River Riparian ACEC"
+    ],
+    "mapped_geology": [
+     {
+      "age": "Quaternary - Quaternary",
+      "lith": "Major:{unconsolidated alluvium}",
+      "name": "Modern alluvium",
+      "source": "133"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -108.80483,
+     40.08748
+    ]
+   },
+   "properties": {
+    "id": "rangely-oil-field",
+    "name": "Rangely Oil Field and Anticline",
+    "status": "draft",
+    "summary": "Rangely sits beside one of the Rocky Mountains' largest oil fields. Oil is trapped in an arch of buried sandstone called the Rangely anticline.",
+    "description": "Deep below the Rangely area, sandstone layers are folded into a broad\narch, an **anticline**. Oil and gas moving upward through the rocks\ncollected at the top of the arch, sealed in by shale above. Wells have\nproduced oil here for about a century, and the field shaped the town's\nhistory.\n\nAt the surface you mostly see younger rocks. Look for gray shale slopes\nand the pumpjacks scattered across the valley.\n\n*For geologists:* the main reservoir is the Pennsylvanian\u2013Permian Weber\nSandstone (verify).\n",
+    "themes": [
+     "structure",
+     "energy",
+     "history"
+    ],
+    "formations": [
+     "Weber Sandstone"
+    ],
+    "age": "Pennsylvanian\u2013Permian (reservoir)",
+    "access": {
+     "road": "paved",
+     "notes": "View from public roads only. Oil-field leases and roads are private or restricted."
+    },
+    "links": [],
+    "sources": [
+     "OpenStreetMap: Rangely"
+    ],
+    "verify": [
+     "Reservoir formation and discovery history (CGS / RMAG sources)",
+     "A safe public viewpoint over the field",
+     "Local museum or interpretive sign to link to"
+    ],
+    "approximate_location": false,
+    "coord_method": "osm-place-name",
+    "highway": {
+     "state": "CO",
+     "highway": "SH 64",
+     "milepost": 18.3
+    },
+    "land": {
+     "agency": "Private or unknown",
+     "agency_code": "PVT",
+     "unit": null
+    },
+    "blm_acec": [],
+    "mapped_geology": [
+     {
+      "age": "Cretaceous - Cretaceous",
+      "lith": "shale, sandstone",
+      "name": "Mancos Shale",
+      "source": "492"
+     },
+     {
+      "age": "Early Cretaceous - Late Cretaceous",
+      "lith": "Major:{shale,sandstone}",
+      "name": "Mancos Shale",
+      "source": "133"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -109.04348,
+     40.17018
+    ]
+   },
+   "properties": {
+    "id": "raven-ridge",
+    "name": "Raven Ridge",
+    "status": "draft",
+    "summary": "A long hogback northwest of Rangely made of tilted rock layers, easy to read from the highway on the drive toward Dinosaur.",
+    "description": "A **hogback** is a sharp ridge made of a tilted, erosion-resistant rock layer.\nSofter layers on either side wear away faster, and the hard layer stands up\nas a ridge. Raven Ridge records the edge of the Uinta Basin, where layers\nbend down into the basin.\n\nWatch the ridge as you drive. The tilt of the layers stays the same for\nmiles.\n",
+    "themes": [
+     "structure",
+     "landforms",
+     "scenic"
+    ],
+    "formations": [],
+    "age": "",
+    "access": {
+     "road": "paved",
+     "notes": "Best viewed from SH 64 or US 40 (identify a safe pull-off)."
+    },
+    "links": [],
+    "sources": [
+     "OpenStreetMap: Raven Ridge"
+    ],
+    "verify": [
+     "Formations forming the ridge crest",
+     "Special designations (BLM ACEC?) and rules",
+     "Best viewpoint and milepost"
+    ],
+    "approximate_location": false,
+    "coord_method": "osm-place-name",
+    "highway": {
+     "state": "CO",
+     "highway": "SH 64",
+     "milepost": 5.1
+    },
+    "land": {
+     "agency": "Bureau of Land Management",
+     "agency_code": "BLM",
+     "unit": "Bureau of Land Management CO"
+    },
+    "blm_acec": [
+     "Raven Ridge ACEC"
+    ],
+    "mapped_geology": [
+     {
+      "age": "Eocene - Eocene",
+      "lith": "",
+      "name": "Douglas Creek Member of Green River Formation",
+      "source": "56"
+     },
+     {
+      "age": "Paleogene - Neogene",
+      "lith": "sandstone, shale",
+      "name": "Lower part of Green River Formation and Wasatch Formation",
+      "source": "492"
+     },
+     {
+      "age": "Eocene - Eocene",
+      "lith": "Major:{shale,sandstone}",
+      "name": "lower part of Green River Fm and Wasatch Fm",
+      "source": "133"
+     }
+    ]
+   }
+  }
+ ]
+}

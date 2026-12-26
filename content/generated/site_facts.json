@@ -1,0 +1,242 @@
+{
+ "canyon-pintado": {
+  "blm_acec": [],
+  "computed": "2026-12-25",
+  "geology": [
+   {
+    "age": "Cretaceous - Cretaceous",
+    "lith": "clastic; sandstone; shale; coal (minor)",
+    "name": "Lower part of the Mesaverde Group",
+    "source": "128"
+   },
+   {
+    "age": "Quaternary - Quaternary",
+    "lith": "Major:{unconsolidated alluvium}",
+    "name": "Modern alluvium",
+    "source": "133"
+   }
+  ],
+  "highway": {
+   "distance_m": 235,
+   "highway": "SH 139",
+   "milepost": 61.5,
+   "route_id": "139A",
+   "state": "CO"
+  },
+  "land": {
+   "agency": "Bureau of Land Management",
+   "agency_code": "BLM",
+   "unit": "Bureau of Land Management CO"
+  },
+  "lat": 39.94804,
+  "lon": -108.76045
+ },
+ "cathedral-bluffs": {
+  "blm_acec": [],
+  "computed": "2026-12-25",
+  "geology": [
+   {
+    "age": "Tertiary - Tertiary",
+    "lith": "sedimentary; carbonate; marlstone; siltstone; oil shale",
+    "name": "Parachute Creek Member of the Green River Formation",
+    "source": "128"
+   },
+   {
+    "age": "Paleogene - Neogene",
+    "lith": "marlstone, shale, siltstone",
+    "name": "Parachute Creek Member",
+    "source": "492"
+   },
+   {
+    "age": "Eocene - Eocene",
+    "lith": "Major:{shale,oil shale}, Minor:{marlstone,siltstone}",
+    "name": "Green River Fm--Parachute Creek Member",
+    "source": "133"
+   }
+  ],
+  "highway": null,
+  "land": {
+   "agency": "Private or unknown",
+   "agency_code": "PVT",
+   "unit": null
+  },
+  "lat": 39.85331,
+  "lon": -108.61454
+ },
+ "dinosaur-gateway": {
+  "blm_acec": [],
+  "computed": "2026-12-25",
+  "geology": [
+   {
+    "age": "Holocene - Holocene",
+    "lith": "",
+    "name": "mixed alluvium and eolian deposits",
+    "source": "56"
+   },
+   {
+    "age": "Cretaceous - Cretaceous",
+    "lith": "shale, sandstone",
+    "name": "Mancos Shale",
+    "source": "492"
+   },
+   {
+    "age": "Early Cretaceous - Late Cretaceous",
+    "lith": "Major:{shale,sandstone}",
+    "name": "Mancos Shale",
+    "source": "133"
+   }
+  ],
+  "highway": {
+   "distance_m": 101,
+   "highway": "SH 64",
+   "milepost": 0.2,
+   "route_id": "064A",
+   "state": "CO"
+  },
+  "land": {
+   "agency": "Private or unknown",
+   "agency_code": "PVT",
+   "unit": null
+  },
+  "lat": 40.24291,
+  "lon": -109.00925
+ },
+ "douglas-pass": {
+  "blm_acec": [],
+  "computed": "2026-12-25",
+  "geology": [
+   {
+    "age": "Tertiary - Tertiary",
+    "lith": "sedimentary; clastic; sandstone; siltstone",
+    "name": "Douglas Creek Member of the Green River Formation",
+    "source": "128"
+   },
+   {
+    "age": "Eocene - Eocene",
+    "lith": "Major:{shale,sandstone,marlstone}, Minor:{limestone}",
+    "name": "Green River Fm--Lower Part",
+    "source": "133"
+   },
+   {
+    "age": "Paleogene - Neogene",
+    "lith": "limestone, marlstone, sandstone, shale",
+    "name": "Lower Part",
+    "source": "492"
+   }
+  ],
+  "highway": {
+   "distance_m": 62,
+   "highway": "SH 139",
+   "milepost": 34.9,
+   "route_id": "139A",
+   "state": "CO"
+  },
+  "land": {
+   "agency": "Private or unknown",
+   "agency_code": "PVT",
+   "unit": null
+  },
+  "lat": 39.59771,
+  "lon": -108.80494
+ },
+ "kenney-reservoir": {
+  "blm_acec": [
+   "White River Riparian ACEC"
+  ],
+  "computed": "2026-12-25",
+  "geology": [
+   {
+    "age": "Quaternary - Quaternary",
+    "lith": "Major:{unconsolidated alluvium}",
+    "name": "Modern alluvium",
+    "source": "133"
+   }
+  ],
+  "highway": {
+   "distance_m": 191,
+   "highway": "SH 64",
+   "milepost": 23.8,
+   "route_id": "064A",
+   "state": "CO"
+  },
+  "land": {
+   "agency": "Bureau of Land Management",
+   "agency_code": "BLM",
+   "unit": "Bureau of Land Management CO"
+  },
+  "lat": 40.1073,
+  "lon": -108.71207
+ },
+ "rangely-oil-field": {
+  "blm_acec": [],
+  "computed": "2026-12-25",
+  "geology": [
+   {
+    "age": "Cretaceous - Cretaceous",
+    "lith": "shale, sandstone",
+    "name": "Mancos Shale",
+    "source": "492"
+   },
+   {
+    "age": "Early Cretaceous - Late Cretaceous",
+    "lith": "Major:{shale,sandstone}",
+    "name": "Mancos Shale",
+    "source": "133"
+   }
+  ],
+  "highway": {
+   "distance_m": 5,
+   "highway": "SH 64",
+   "milepost": 18.3,
+   "route_id": "064A",
+   "state": "CO"
+  },
+  "land": {
+   "agency": "Private or unknown",
+   "agency_code": "PVT",
+   "unit": null
+  },
+  "lat": 40.08748,
+  "lon": -108.80483
+ },
+ "raven-ridge": {
+  "blm_acec": [
+   "Raven Ridge ACEC"
+  ],
+  "computed": "2026-12-25",
+  "geology": [
+   {
+    "age": "Eocene - Eocene",
+    "lith": "",
+    "name": "Douglas Creek Member of Green River Formation",
+    "source": "56"
+   },
+   {
+    "age": "Paleogene - Neogene",
+    "lith": "sandstone, shale",
+    "name": "Lower part of Green River Formation and Wasatch Formation",
+    "source": "492"
+   },
+   {
+    "age": "Eocene - Eocene",
+    "lith": "Major:{shale,sandstone}",
+    "name": "lower part of Green River Fm and Wasatch Fm",
+    "source": "133"
+   }
+  ],
+  "highway": {
+   "distance_m": 3205,
+   "highway": "SH 64",
+   "milepost": 5.1,
+   "route_id": "064A",
+   "state": "CO"
+  },
+  "land": {
+   "agency": "Bureau of Land Management",
+   "agency_code": "BLM",
+   "unit": "Bureau of Land Management CO"
+  },
+  "lat": 40.17018,
+  "lon": -109.04348
+ }
+}
