@@ -11,8 +11,10 @@ description: |
   as a ridge. Raven Ridge records the edge of the Uinta Basin, where layers
   bend down into the basin.
 
-  Watch the ridge as you drive. The tilt of the layers stays the same for
-  miles.
+  The geologic map shows the ridge made of the **Green River Formation**,
+  lake deposits like those at Douglas Pass, with the older **Mesaverde Group**
+  below it. Watch the ridge as you drive. The tilt of the layers stays the
+  same for miles.
 themes: [structure, landforms, scenic]
 formations: []
 age: ""
@@ -25,6 +27,7 @@ access:
   road: paved
   notes: Best viewed from SH 64 or US 40 (identify a safe pull-off).
 sources:
+  - "Geologic map units: Macrostrat (state geologic map compilation), via scripts/enrich_sites.py"
   - "OpenStreetMap: Raven Ridge"
 verify:
   - Formations forming the ridge crest

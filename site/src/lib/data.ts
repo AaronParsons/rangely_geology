@@ -10,6 +10,10 @@ export type Site = {
   land: { agency_code?: string; agency?: string; unit?: string | null } | null;
   blm_acec: string[];
   mapped_geology: { source: string; name: string; age: string; lith: string }[];
+  /** units the website's geologic overlay shows at/around the site (nearest first) */
+  overlay_units: { name: string; color: string; age: string; lith: string; distance_m: number; direction: string }[];
+  /** formation names in the description matched to overlay units, for color cross-references */
+  geology_xref: { phrase: string; color: string; unit: string; age: string; distance_m: number; direction: string }[];
   lon: number; lat: number;
 };
 export type Tour = {
@@ -55,3 +59,28 @@ export function landRules(s: Site): string[] {
 
 export const directionsUrl = (s: Site) =>
   `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
+
+const escHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+const where = (d: number, dir: string) => (d === 0 ? 'at this stop' : `about ${d >= 1000 ? (d / 1609).toFixed(1) + ' mi' : d + ' m'} ${dir}`);
+
+/** Swatch button for a map unit; clicking it highlights the unit on the page's map. */
+export function unitSwatch(color: string, unit: string, extra = '') {
+  const t = escHtml(`${unit}${extra ? ' (' + extra + ')' : ''}: click to show on the geologic map`);
+  return `<button type="button" class="swatch" style="background:${escHtml(color)}" data-unit="${escHtml(unit)}" title="${t}" aria-label="${t}"></button>`;
+}
+
+/** Add a color swatch after the first mention of each cross-referenced formation in rendered HTML.
+ *  Only text between tags is searched, so names inside attributes (e.g. earlier swatches' labels) are skipped. */
+export function addGeologySwatches(html: string, site: Site): string {
+  for (const x of site.geology_xref) {
+    const tokens = html.split(/(<[^>]*>)/);
+    const i = tokens.findIndex((t) => !t.startsWith('<') && t.includes(x.phrase));
+    if (i < 0) continue;
+    tokens[i] = tokens[i].replace(x.phrase, `<span class="xref">${x.phrase}${unitSwatch(x.color, x.unit, where(x.distance_m, x.direction))}</span>`);
+    html = tokens.join('');
+  }
+  return html;
+}
+export { where as unitWhere };

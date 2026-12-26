@@ -12,8 +12,9 @@ description: |
   produced oil here for about a century, and the field shaped the town's
   history.
 
-  At the surface you mostly see younger rocks. Look for gray shale slopes
-  and the pumpjacks scattered across the valley.
+  At the surface you mostly see much younger rock: the gray **Mancos Shale**,
+  mud from the floor of a Cretaceous seaway. Look for its crumbly slopes and
+  the pumpjacks scattered across the valley.
 
   *For geologists:* the main reservoir is the Pennsylvanian–Permian Weber
   Sandstone (verify).
@@ -29,6 +30,7 @@ access:
   road: paved
   notes: View from public roads only. Oil-field leases and roads are private or restricted.
 sources:
+  - "Geologic map units: Macrostrat (state geologic map compilation), via scripts/enrich_sites.py"
   - "OpenStreetMap: Rangely"
 verify:
   - Reservoir formation and discovery history (CGS / RMAG sources)

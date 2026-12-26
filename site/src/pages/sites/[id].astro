@@ -2,20 +2,17 @@
 import { marked } from 'marked';
 import Base from '../../layouts/Base.astro';
 import Map from '../../components/Map.astro';
-import { sites, tours, landRules, directionsUrl, THEME_LABELS, type Site } from '../../lib/data';
+import { sites, tours, landRules, directionsUrl, THEME_LABELS, addGeologySwatches, unitSwatch, unitWhere, type Site } from '../../lib/data';
 
 export function getStaticPaths() {
   return sites.map((s) => ({ params: { id: s.id }, props: { site: s } }));
 }
 const { site } = Astro.props as { site: Site };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const html = marked.parse(site.description) as string;
+const html = addGeologySwatches(marked.parse(site.description) as string, site);
 const inTours = tours.filter((t) => t.stops.includes(site.id));
-// Mapped units: drop generic sub-unit labels ("Lower Part") and duplicates; keep the first two
-const geology = site.mapped_geology
-  .filter((g) => !/^(lower|upper|middle) part$/i.test(g.name.trim()))
-  .filter((g, i, a) => a.findIndex((x) => x.name.toLowerCase() === g.name.toLowerCase()) === i)
-  .slice(0, 2);
+// Units the geologic overlay shows at and around the stop (nearest first), same colors as the map
+const geology = site.overlay_units.slice(0, 5);
 ---
 <Base title={site.name} description={site.summary}>
   <p class="meta"><a href={`${base}/`}>← All stops</a></p>
@@ -50,12 +47,17 @@ const geology = site.mapped_geology
       )}
     </div>
     <div>
-      <Map siteIds={[site.id]} tourIds={inTours.map((t) => t.id)} small id="site-map" />
+      <Map siteIds={[site.id]} tourIds={inTours.map((t) => t.id)} small geology id="site-map" />
       <dl class="facts">
         {site.highway && <><dt>Highway</dt><dd>{site.highway.highway}, near mile {site.highway.milepost}</dd></>}
         <dt>Road</dt><dd>{site.access.road ?? 'unknown'}</dd>
         {site.formations.length > 0 && <><dt>Rocks</dt><dd>{site.formations.join(', ')}{site.age && ` (${site.age})`}</dd></>}
-        {geology.length > 0 && <><dt>Geologic map</dt><dd>{geology.map((g) => <div>{g.name} <span class="meta">({g.age})</span></div>)}</dd></>}
+        {geology.length > 0 && <><dt>Geologic map</dt><dd>
+          <ul class="unit-list">{geology.map((g) => (
+            <li><Fragment set:html={unitSwatch(g.color, g.name, unitWhere(g.distance_m, g.direction))} />
+              <span>{g.name} <span class="meta">({g.age}; {unitWhere(g.distance_m, g.direction)})</span></span></li>
+          ))}</ul>
+        </dd></>}
         <dt>Land</dt><dd>{site.land?.agency ?? 'unknown'}</dd>
         <dt>Themes</dt><dd>{site.themes.map((t) => THEME_LABELS[t] ?? t).join(', ')}</dd>
       </dl>
@@ -63,3 +65,11 @@ const geology = site.mapped_geology
     </div>
   </div>
 </Base>
+
+<script>
+  // Color swatches in the text and fact box highlight that unit on the map
+  document.addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-unit]');
+    if (b) window.dispatchEvent(new CustomEvent('highlightunit', { detail: b.dataset.unit }));
+  });
+</script>

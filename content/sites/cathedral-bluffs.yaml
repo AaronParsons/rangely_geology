@@ -8,8 +8,9 @@ summary: >
 description: |
   Cathedral Bluffs rises east of the Douglas Creek valley. Erosion has
   sculpted the cliff into buttresses and spires, the "cathedrals." The
-  layers are the same lake-bottom and river rocks seen at Douglas Pass,
-  exposed here in a long wall.
+  layers belong to the **Green River Formation**, the same Eocene lake beds
+  seen at Douglas Pass. Here the map shows its oil-shale-rich upper part, the
+  **Parachute Creek Member**, above the **Garden Gulch Member**.
 themes: [landforms, stratigraphy, scenic]
 formations: []
 age: ""
@@ -22,6 +23,7 @@ access:
   road: unknown
   notes: Likely viewed from SH 139 or county roads (verify a viewpoint).
 sources:
+  - "Geologic map units: Macrostrat (state geologic map compilation), via scripts/enrich_sites.py"
   - "OpenStreetMap: Cathedral Bluffs"
 verify:
   - Viewpoint and access road

@@ -40,3 +40,19 @@ footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size:
 @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } .map { height: 55vh; } }
 .maplibregl-popup-content { font: inherit; max-width: 260px; }
 .legend-toggle { font-size: .9rem; margin: .4rem 0; display: inline-flex; gap: .4rem; align-items: center; }
+
+/* geologic map: legend, swatches, unit popups */
+.swatch { display: inline-block; width: .95em; height: .95em; border-radius: 3px; border: 1px solid rgba(0,0,0,.35);
+  vertical-align: -0.12em; margin: 0 .3em 0 .15em; flex: none; }
+button.swatch { padding: 0; cursor: pointer; }
+.geo-legend { margin: .5rem 0 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .4rem .8rem; }
+.geo-legend summary { cursor: pointer; font-weight: 600; }
+.geo-legend ul { list-style: none; padding: 0; margin: .5rem 0; columns: 2 260px; column-gap: 1.2rem; }
+.geo-legend li { display: flex; align-items: baseline; gap: .2rem; padding: .15rem .3rem; border-radius: 4px; cursor: pointer;
+  break-inside: avoid; font-size: .9rem; }
+.geo-legend li:hover, .geo-legend li.active { background: #f1ebe4; }
+.geo-legend li.active { outline: 2px solid var(--ink); }
+.unit-pop { display: flex; align-items: baseline; gap: .2rem; }
+.unit-list { list-style: none; padding: 0; margin: 0; }
+.unit-list li { display: flex; align-items: baseline; gap: .1rem; margin-bottom: .2rem; }
+.xref { white-space: nowrap; }

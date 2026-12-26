@@ -15,7 +15,7 @@
     "name": "Canyon Pintado National Historic District",
     "status": "draft",
     "summary": "A valley along Douglas Creek south of Rangely with rock art made by Fremont and Ute peoples on sandstone walls, at interpreted stops along SH 139.",
-    "description": "Canyon Pintado (\"painted canyon\") follows Douglas Creek along SH 139. Its\nsandstone cliffs hold painted and pecked rock art. Several sites have been\ndeveloped for visitors with pull-offs and signs.\n\n**Please protect these sites.** Do not touch the panels, chalk or trace\nthem, or climb on the rock. Visit only the signed, developed sites.\n\n*Geology:* the canyon walls are sandstone and mudstone layers from ancient\nrivers and lake shores. Their smooth, varnished faces made good canvases.\n",
+    "description": "Canyon Pintado (\"painted canyon\") follows Douglas Creek along SH 139. Its\nsandstone cliffs hold painted and pecked rock art. Several sites have been\ndeveloped for visitors with pull-offs and signs.\n\n**Please protect these sites.** Do not touch the panels, chalk or trace\nthem, or climb on the rock. Visit only the signed, developed sites.\n\n*Geology:* the geologic map shows the canyon cut into the **Mesaverde Group**:\nsandstone, shale and thin coal beds laid down along rivers and coastal plains\nat the edge of a Cretaceous seaway. The smooth sandstone faces made good canvases.\n",
     "themes": [
      "cultural",
      "landforms",
@@ -29,6 +29,7 @@
     },
     "links": [],
     "sources": [
+     "Geologic map units: Macrostrat (state geologic map compilation), via scripts/enrich_sites.py",
      "OpenStreetMap: Canyon Pintado (historic district)"
     ],
     "verify": [
@@ -62,6 +63,42 @@
       "name": "Modern alluvium",
       "source": "133"
      }
+    ],
+    "overlay_units": [
+     {
+      "name": "Lower part of the Mesaverde Group",
+      "color": "#82c02c",
+      "age": "Cretaceous",
+      "lith": "clastic; sandstone; shale; coal (minor)",
+      "distance_m": 0,
+      "direction": ""
+     },
+     {
+      "name": "Upper part of the Mesaverde Group",
+      "color": "#A6D84A",
+      "age": "Cretaceous",
+      "lith": "clastic; sandstone; shale; coal",
+      "distance_m": 500,
+      "direction": "N"
+     },
+     {
+      "name": "Alluvium",
+      "color": "#d6e165",
+      "age": "Quaternary",
+      "lith": "unconsolidated; alluvium; mixed",
+      "distance_m": 500,
+      "direction": "S"
+     }
+    ],
+    "geology_xref": [
+     {
+      "phrase": "Mesaverde Group",
+      "color": "#82c02c",
+      "unit": "Lower part of the Mesaverde Group",
+      "age": "Cretaceous",
+      "distance_m": 0,
+      "direction": ""
+     }
     ]
    }
   },
@@ -79,7 +116,7 @@
     "name": "Cathedral Bluffs",
     "status": "draft",
     "summary": "A long escarpment of pale cliffs east of SH 139, carved from lake and river deposits on the western edge of the Piceance Basin.",
-    "description": "Cathedral Bluffs rises east of the Douglas Creek valley. Erosion has\nsculpted the cliff into buttresses and spires, the \"cathedrals.\" The\nlayers are the same lake-bottom and river rocks seen at Douglas Pass,\nexposed here in a long wall.\n",
+    "description": "Cathedral Bluffs rises east of the Douglas Creek valley. Erosion has\nsculpted the cliff into buttresses and spires, the \"cathedrals.\" The\nlayers belong to the **Green River Formation**, the same Eocene lake beds\nseen at Douglas Pass. Here the map shows its oil-shale-rich upper part, the\n**Parachute Creek Member**, above the **Garden Gulch Member**.\n",
     "themes": [
      "landforms",
      "stratigraphy",
@@ -93,6 +130,7 @@
     },
     "links": [],
     "sources": [
+     "Geologic map units: Macrostrat (state geologic map compilation), via scripts/enrich_sites.py",
      "OpenStreetMap: Cathedral Bluffs"
     ],
     "verify": [
@@ -127,6 +165,74 @@
       "name": "Green River Fm--Parachute Creek Member",
       "source": "133"
      }
+    ],
+    "overlay_units": [
+     {
+      "name": "Parachute Creek Member of the Green River Formation",
+      "color": "#FDB46C",
+      "age": "Tertiary",
+      "lith": "sedimentary; carbonate; marlstone; siltstone; oil shale",
+      "distance_m": 0,
+      "direction": ""
+     },
+     {
+      "name": "Garden Gulch Member of the Green River Formation",
+      "color": "#dc9d55",
+      "age": "Tertiary",
+      "lith": "clastic; sandstone; siltstone",
+      "distance_m": 500,
+      "direction": "SW"
+     },
+     {
+      "name": "Evacuation Creek Member of the Green River Formation",
+      "color": "#ddba93",
+      "age": "Tertiary",
+      "lith": "sedimentary; carbonate; marlstone; siltstone; sandstone",
+      "distance_m": 1500,
+      "direction": "NE"
+     },
+     {
+      "name": "Douglas Creek Member of the Green River Formation",
+      "color": "#ff9941",
+      "age": "Tertiary",
+      "lith": "sedimentary; clastic; sandstone; siltstone",
+      "distance_m": 1500,
+      "direction": "SW"
+     },
+     {
+      "name": "Wasatch Formation and Ohio Creek Formation",
+      "color": "#FDB46C",
+      "age": "Tertiary",
+      "lith": "sedimentary; clastic; sandstone; siltstone",
+      "distance_m": 1500,
+      "direction": "W"
+     }
+    ],
+    "geology_xref": [
+     {
+      "phrase": "Green River Formation",
+      "color": "#FDB46C",
+      "unit": "Parachute Creek Member of the Green River Formation",
+      "age": "Tertiary",
+      "distance_m": 0,
+      "direction": ""
+     },
+     {
+      "phrase": "Parachute Creek Member",
+      "color": "#FDB46C",
+      "unit": "Parachute Creek Member of the Green River Formation",
+      "age": "Tertiary",
+      "distance_m": 0,
+      "direction": ""
+     },
+     {
+      "phrase": "Garden Gulch Member",
+      "color": "#dc9d55",
+      "unit": "Garden Gulch Member of the Green River Formation",
+      "age": "Tertiary",
+      "distance_m": 500,
+      "direction": "SW"
+     }
     ]
    }
   },
@@ -144,7 +250,7 @@
     "name": "Dinosaur, Colorado: Gateway to Dinosaur National Monument",
     "status": "draft",
     "summary": "The small town of Dinosaur on US 40 is the Colorado gateway to Dinosaur National Monument's canyon country, 18 miles from Rangely.",
-    "description": "From Dinosaur, Harpers Corner Road climbs north into the Colorado side of\nDinosaur National Monument. It leads to overlooks above the canyons of\nthe Green and Yampa rivers, where the Uinta Mountains' uplift exposes\nrocks spanning more than a billion years.\n\nThe monument's famous dinosaur bone wall (Quarry Exhibit Hall) is on the\n**Utah** side near Jensen, about 30 miles west on US 40.\n",
+    "description": "From Dinosaur, Harpers Corner Road climbs north into the Colorado side of\nDinosaur National Monument. It leads to overlooks above the canyons of\nthe Green and Yampa rivers, where the Uinta Mountains' uplift exposes\nrocks spanning more than a billion years.\n\nAround town the bedrock is the gray **Mancos Shale** and the sandstones of\nthe **Frontier Formation**, both deposited in and beside a Cretaceous seaway.\n\nThe monument's famous dinosaur bone wall (Quarry Exhibit Hall) is on the\n**Utah** side near Jensen, about 30 miles west on US 40.\n",
     "themes": [
      "stratigraphy",
      "fossils",
@@ -163,6 +269,7 @@
      }
     ],
     "sources": [
+     "Geologic map units: Macrostrat (state geologic map compilation), via scripts/enrich_sites.py",
      "OpenStreetMap: Dinosaur, CO"
     ],
     "verify": [
@@ -200,6 +307,74 @@
       "lith": "Major:{shale,sandstone}",
       "name": "Mancos Shale",
       "source": "133"
+     }
+    ],
+    "overlay_units": [
+     {
+      "name": "mixed alluvium and eolian deposits",
+      "color": "#f4f3f3",
+      "age": "Holocene",
+      "lith": "",
+      "distance_m": 0,
+      "direction": ""
+     },
+     {
+      "name": "Frontier Formation",
+      "color": "#56cc18",
+      "age": "Late Cretaceous",
+      "lith": "",
+      "distance_m": 500,
+      "direction": "N"
+     },
+     {
+      "name": "Mancos Shale",
+      "color": "#7ee000",
+      "age": "Late Cretaceous",
+      "lith": "",
+      "distance_m": 500,
+      "direction": "NW"
+     },
+     {
+      "name": "Carmel Formation",
+      "color": "#00dbf2",
+      "age": "Middle Jurassic",
+      "lith": "",
+      "distance_m": 1500,
+      "direction": "N"
+     },
+     {
+      "name": "Morrison, Curtis, and Entrada Formations",
+      "color": "#eef7f9",
+      "age": "Jurassic",
+      "lith": "sandstone, siltstone",
+      "distance_m": 1500,
+      "direction": "NE"
+     },
+     {
+      "name": "Mancos Shale",
+      "color": "#93d055",
+      "age": "Cretaceous",
+      "lith": "shale, sandstone",
+      "distance_m": 1500,
+      "direction": "E"
+     }
+    ],
+    "geology_xref": [
+     {
+      "phrase": "Mancos Shale",
+      "color": "#7ee000",
+      "unit": "Mancos Shale",
+      "age": "Late Cretaceous",
+      "distance_m": 500,
+      "direction": "NW"
+     },
+     {
+      "phrase": "Frontier Formation",
+      "color": "#56cc18",
+      "unit": "Frontier Formation",
+      "age": "Late Cretaceous",
+      "distance_m": 500,
+      "direction": "N"
      }
     ]
    }
@@ -275,6 +450,50 @@
       "name": "Lower Part",
       "source": "492"
      }
+    ],
+    "overlay_units": [
+     {
+      "name": "Douglas Creek Member of the Green River Formation",
+      "color": "#ff9941",
+      "age": "Tertiary",
+      "lith": "sedimentary; clastic; sandstone; siltstone",
+      "distance_m": 0,
+      "direction": ""
+     },
+     {
+      "name": "Wasatch Formation and Ohio Creek Formation",
+      "color": "#FDB46C",
+      "age": "Tertiary",
+      "lith": "sedimentary; clastic; sandstone; siltstone",
+      "distance_m": 500,
+      "direction": "S"
+     },
+     {
+      "name": "Main body of the Wasatch Formation",
+      "color": "#ffb259",
+      "age": "Tertiary",
+      "lith": "clastic; sandstone; siltstone",
+      "distance_m": 1500,
+      "direction": "N"
+     },
+     {
+      "name": "Hunter Canyon Formation of the Mesaverde Group",
+      "color": "#89de00",
+      "age": "Cretaceous",
+      "lith": "clastic; sandstone; shale",
+      "distance_m": 1500,
+      "direction": "SE"
+     }
+    ],
+    "geology_xref": [
+     {
+      "phrase": "Green River Formation",
+      "color": "#ff9941",
+      "unit": "Douglas Creek Member of the Green River Formation",
+      "age": "Tertiary",
+      "distance_m": 0,
+      "direction": ""
+     }
     ]
    }
   },
@@ -292,7 +511,7 @@
     "name": "Kenney Reservoir and the White River",
     "status": "draft",
     "summary": "A reservoir on the White River just east of Rangely, behind Taylor Draw Dam. Good for river terraces, badland slopes and a picnic.",
-    "description": "Taylor Draw Dam holds back the White River to form Kenney Reservoir, a few\nmiles east of Rangely along SH 64. The river has cut down through soft\nshale over the last few million years. In places it left gravel-capped\nterraces, the old valley floors, standing above today's river.\n\nLook for gray, crumbly slopes of shale. Shale weathers into badland\nslopes where little grows.\n",
+    "description": "Taylor Draw Dam holds back the White River to form Kenney Reservoir, a few\nmiles east of Rangely along SH 64. The river has cut down through soft\nshale over the last few million years. In places it left gravel-capped\nterraces, the old valley floors, standing above today's river.\n\nThe valley floor is young river alluvium. The slopes around it are the gray\n**Mancos Shale** and sandstone ledges of the **Iles Formation**, deposits\nof a Cretaceous sea and its shoreline. Shale weathers into badland slopes\nwhere little grows.\n",
     "themes": [
      "landforms",
      "scenic",
@@ -306,6 +525,7 @@
     },
     "links": [],
     "sources": [
+     "Geologic map units: Macrostrat (state geologic map compilation), via scripts/enrich_sites.py",
      "OpenStreetMap: Taylor Draw Dam"
     ],
     "verify": [
@@ -334,6 +554,66 @@
       "name": "Modern alluvium",
       "source": "133"
      }
+    ],
+    "overlay_units": [
+     {
+      "name": "Modern alluvium",
+      "color": "#e2f18c",
+      "age": "Quaternary",
+      "lith": "",
+      "distance_m": 0,
+      "direction": ""
+     },
+     {
+      "name": "Sego Sandstone, Buck Tongue of Mancos Shale, and Castlegate Sandstone",
+      "color": "#8ce62b",
+      "age": "Cretaceous",
+      "lith": "sandstone, shale",
+      "distance_m": 500,
+      "direction": "NE"
+     },
+     {
+      "name": "Iles Formation",
+      "color": "#9df840",
+      "age": "Cretaceous",
+      "lith": "coal, sandstone, shale",
+      "distance_m": 500,
+      "direction": "SE"
+     },
+     {
+      "name": "Mancos Shale",
+      "color": "#93d055",
+      "age": "Cretaceous",
+      "lith": "shale, sandstone",
+      "distance_m": 500,
+      "direction": "SW"
+     },
+     {
+      "name": "Sego Sandstone, Buck Tongue of Mancos Shale, and Castlegate Sandstone",
+      "color": "#8ce62b",
+      "age": "Cretaceous",
+      "lith": "sandstone, shale",
+      "distance_m": 1500,
+      "direction": "NW"
+     }
+    ],
+    "geology_xref": [
+     {
+      "phrase": "Mancos Shale",
+      "color": "#93d055",
+      "unit": "Mancos Shale",
+      "age": "Cretaceous",
+      "distance_m": 500,
+      "direction": "SW"
+     },
+     {
+      "phrase": "Iles Formation",
+      "color": "#9df840",
+      "unit": "Iles Formation",
+      "age": "Cretaceous",
+      "distance_m": 500,
+      "direction": "SE"
+     }
     ]
    }
   },
@@ -351,7 +631,7 @@
     "name": "Rangely Oil Field and Anticline",
     "status": "draft",
     "summary": "Rangely sits beside one of the Rocky Mountains' largest oil fields. Oil is trapped in an arch of buried sandstone called the Rangely anticline.",
-    "description": "Deep below the Rangely area, sandstone layers are folded into a broad\narch, an **anticline**. Oil and gas moving upward through the rocks\ncollected at the top of the arch, sealed in by shale above. Wells have\nproduced oil here for about a century, and the field shaped the town's\nhistory.\n\nAt the surface you mostly see younger rocks. Look for gray shale slopes\nand the pumpjacks scattered across the valley.\n\n*For geologists:* the main reservoir is the Pennsylvanian\u2013Permian Weber\nSandstone (verify).\n",
+    "description": "Deep below the Rangely area, sandstone layers are folded into a broad\narch, an **anticline**. Oil and gas moving upward through the rocks\ncollected at the top of the arch, sealed in by shale above. Wells have\nproduced oil here for about a century, and the field shaped the town's\nhistory.\n\nAt the surface you mostly see much younger rock: the gray **Mancos Shale**,\nmud from the floor of a Cretaceous seaway. Look for its crumbly slopes and\nthe pumpjacks scattered across the valley.\n\n*For geologists:* the main reservoir is the Pennsylvanian\u2013Permian Weber\nSandstone (verify).\n",
     "themes": [
      "structure",
      "energy",
@@ -367,6 +647,7 @@
     },
     "links": [],
     "sources": [
+     "Geologic map units: Macrostrat (state geologic map compilation), via scripts/enrich_sites.py",
      "OpenStreetMap: Rangely"
     ],
     "verify": [
@@ -400,6 +681,42 @@
       "name": "Mancos Shale",
       "source": "133"
      }
+    ],
+    "overlay_units": [
+     {
+      "name": "Mancos Shale",
+      "color": "#93d055",
+      "age": "Cretaceous",
+      "lith": "shale, sandstone",
+      "distance_m": 0,
+      "direction": ""
+     },
+     {
+      "name": "Modern alluvium",
+      "color": "#e2f18c",
+      "age": "Quaternary",
+      "lith": "",
+      "distance_m": 500,
+      "direction": "N"
+     },
+     {
+      "name": "Sego Sandstone, Buck Tongue of Mancos Shale, and Castlegate Sandstone",
+      "color": "#8ce62b",
+      "age": "Cretaceous",
+      "lith": "sandstone, shale",
+      "distance_m": 1500,
+      "direction": "S"
+     }
+    ],
+    "geology_xref": [
+     {
+      "phrase": "Mancos Shale",
+      "color": "#93d055",
+      "unit": "Mancos Shale",
+      "age": "Cretaceous",
+      "distance_m": 0,
+      "direction": ""
+     }
     ]
    }
   },
@@ -417,7 +734,7 @@
     "name": "Raven Ridge",
     "status": "draft",
     "summary": "A long hogback northwest of Rangely made of tilted rock layers, easy to read from the highway on the drive toward Dinosaur.",
-    "description": "A **hogback** is a sharp ridge made of a tilted, erosion-resistant rock layer.\nSofter layers on either side wear away faster, and the hard layer stands up\nas a ridge. Raven Ridge records the edge of the Uinta Basin, where layers\nbend down into the basin.\n\nWatch the ridge as you drive. The tilt of the layers stays the same for\nmiles.\n",
+    "description": "A **hogback** is a sharp ridge made of a tilted, erosion-resistant rock layer.\nSofter layers on either side wear away faster, and the hard layer stands up\nas a ridge. Raven Ridge records the edge of the Uinta Basin, where layers\nbend down into the basin.\n\nThe geologic map shows the ridge made of the **Green River Formation**,\nlake deposits like those at Douglas Pass, with the older **Mesaverde Group**\nbelow it. Watch the ridge as you drive. The tilt of the layers stays the\nsame for miles.\n",
     "themes": [
      "structure",
      "landforms",
@@ -431,6 +748,7 @@
     },
     "links": [],
     "sources": [
+     "Geologic map units: Macrostrat (state geologic map compilation), via scripts/enrich_sites.py",
      "OpenStreetMap: Raven Ridge"
     ],
     "verify": [
@@ -471,6 +789,74 @@
       "lith": "Major:{shale,sandstone}",
       "name": "lower part of Green River Fm and Wasatch Fm",
       "source": "133"
+     }
+    ],
+    "overlay_units": [
+     {
+      "name": "Douglas Creek Member of Green River Formation",
+      "color": "#FCA773",
+      "age": "Eocene",
+      "lith": "",
+      "distance_m": 0,
+      "direction": ""
+     },
+     {
+      "name": "Piedmont alluvium, undivided",
+      "color": "#ebfd4c",
+      "age": "Pleistocene \u2013 Holocene",
+      "lith": "",
+      "distance_m": 500,
+      "direction": "N"
+     },
+     {
+      "name": "upper unit of Mesaverde Group",
+      "color": "#b5f360",
+      "age": "Late Cretaceous",
+      "lith": "",
+      "distance_m": 500,
+      "direction": "NE"
+     },
+     {
+      "name": "talus deposits",
+      "color": "#dee96d",
+      "age": "Pleistocene \u2013 Holocene",
+      "lith": "",
+      "distance_m": 500,
+      "direction": "S"
+     },
+     {
+      "name": "mixed alluvium and colluvium",
+      "color": "#e2d9c7",
+      "age": "Holocene",
+      "lith": "",
+      "distance_m": 500,
+      "direction": "W"
+     },
+     {
+      "name": "Piedmont alluvium, undivided",
+      "color": "#ebfd4c",
+      "age": "Pleistocene \u2013 Holocene",
+      "lith": "",
+      "distance_m": 1500,
+      "direction": "S"
+     }
+    ],
+    "geology_xref": [
+     {
+      "phrase": "Green River Formation",
+      "color": "#FCA773",
+      "unit": "Douglas Creek Member of Green River Formation",
+      "age": "Eocene",
+      "distance_m": 0,
+      "direction": ""
+     },
+     {
+      "phrase": "Mesaverde Group",
+      "color": "#b5f360",
+      "unit": "upper unit of Mesaverde Group",
+      "age": "Late Cretaceous",
+      "distance_m": 500,
+      "direction": "NE"
      }
     ]
    }

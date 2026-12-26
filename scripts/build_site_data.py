@@ -29,6 +29,46 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from mp_geocode import MilepostLocator  # noqa: E402
+from check_geology import group_of, key  # noqa: E402
+
+PHRASE_RE = re.compile(
+    r"\b((?:[A-Z][a-z]+[- ]){0,3}[A-Z][a-z]+\s+"
+    r"(?:Formation|Fm\.?|Group|Member|Sandstone|Shale|Limestone|Conglomerate|Tuff|Tongue))\b")
+
+
+def unit_keyset(u):
+    ks = {key(u["name"])} | {key(x) for x in re.split(r"[;,]", u.get("strat_name") or "") if x.strip()}
+    # "Douglas Creek Member of the Green River Formation" -> also "green river"
+    m = re.search(r"\bof (?:the )?(.+)$", u["name"], re.I)
+    if m:
+        ks.add(key(m.group(1)))
+    return {k for k in ks if k}
+
+
+def geology_xref(texts, overlay):
+    """Match formation names in the text to units shown on the geologic overlay (nearest first).
+
+    Returns [{phrase, color, unit, age, distance_m, direction}] for the first match of each phrase.
+    """
+    out, seen = [], set()
+    for text in texts:
+        for m in PHRASE_RE.finditer(text or ""):
+            phrase = re.sub(r"^(?:(?:The|This|These|Its|Upper|Lower|Middle|Pale|Gray|Red|Soft|Hard)\s+)+", "", m.group(1))
+            k = key(phrase)
+            if not k or phrase in seen:
+                continue
+            # strongest evidence first: exact unit name, then parent/partial name, then same group
+            tests = (
+                lambda ks: k in ks,
+                lambda ks: any(len(x) > 4 and (k in x.split(" and ") or k in x or x in k) for x in ks),
+                lambda ks: bool(group_of(k)) and group_of(k) in ({group_of(x) for x in ks} | ks),
+            )
+            hit = next((u for t in tests for u in overlay if t(unit_keyset(u))), None)  # overlay is nearest-first
+            if hit:
+                out.append({"phrase": phrase, "color": hit["color"], "unit": hit["name"], "age": hit["age"],
+                            "distance_m": hit["distance_m"], "direction": hit["direction"]})
+                seen.add(phrase)
+    return out
 
 ROOT = os.path.dirname(HERE)
 CONTENT = os.path.join(ROOT, "content")
@@ -135,6 +175,10 @@ def site_feature(s, facts, loc_tool, rep):
         "highway": ({k: hw[k] for k in ("state", "highway", "milepost")} if hw else None),
         "land": f.get("land"), "blm_acec": f.get("blm_acec") or [],
         "mapped_geology": [g for g in (f.get("geology") or []) if g["source"] not in ("460",)][:4],
+        "overlay_units": [{k: u[k] for k in ("name", "color", "age", "lith", "distance_m", "direction")}
+                          for u in (f.get("overlay_units") or [])][:6],
+        "geology_xref": geology_xref([s["description"], " ".join(s.get("formations") or [])],
+                                     f.get("overlay_units") or []),
     }
     if approx and props["highway"]:
         props["highway"]["milepost"] = round(props["highway"]["milepost"])

@@ -11,8 +11,10 @@ description: |
   shale over the last few million years. In places it left gravel-capped
   terraces, the old valley floors, standing above today's river.
 
-  Look for gray, crumbly slopes of shale. Shale weathers into badland
-  slopes where little grows.
+  The valley floor is young river alluvium. The slopes around it are the gray
+  **Mancos Shale** and sandstone ledges of the **Iles Formation**, deposits
+  of a Cretaceous sea and its shoreline. Shale weathers into badland slopes
+  where little grows.
 themes: [landforms, scenic, recreation]
 formations: []
 age: ""
@@ -25,6 +27,7 @@ access:
   road: paved
   notes: Recreation area access from SH 64 (verify fees/hours with Town of Rangely).
 sources:
+  - "Geologic map units: Macrostrat (state geologic map compilation), via scripts/enrich_sites.py"
   - "OpenStreetMap: Taylor Draw Dam"
 verify:
   - Public access point and amenities

@@ -186,8 +186,13 @@ Idea: check each geocoded point by comparing the formation named in the road log
 - [ ] Show the mapped unit on each website site page ("Rocks at this stop").
 
 ### Phase 2: MVP website (4–6 weeks)
-- [x] Map page: markers, theme filters, popups linking to site pages, tour lines, and a geologic-map overlay toggle. *Still to do: access-type filter, photos in popups, marker clustering once there are enough sites.*
-- [x] Site pages: description, "Directions" (hands off to Google Maps), land rules by agency/ACEC, mapped geology, sources, and a draft checklist. *Photos still to come.*
+- [x] Map page: markers, theme filters, popups linking to site pages, tour lines, and a geologic-map overlay toggle.
+- [x] Geologic map overlay as Macrostrat vector tiles:
+  - **legend** of the units in the current view; click an entry to outline that unit on the map
+  - **click-to-identify** popup with color, name, age, rock type and description (full name fetched when the map label is terse)
+  - fault lines drawn on the map *Still to do: access-type filter, photos in popups, marker clustering once there are enough sites.*
+- [x] Site pages: description, "Directions" (hands off to Google Maps), land rules by agency/ACEC, mapped geology, sources, and a draft checklist.
+- [x] **Color cross-referencing.** Formation names in a site's text get a swatch in the overlay's color, matched by `build_site_data.py` to the units mapped at and around the site (`enrich_sites.py` → `overlay_units`). Clicking a swatch outlines the unit on the map. Site maps open with geology on. *Photos still to come.*
 - [x] 3 draft tours with ordered stops, route lines from CDOT milepoints, GPX download and a print button. *Still to do: mileage between stops, print stylesheet/PDF.*
 - [x] Mobile-first layout and list view (checked at 390 px and 1280 px in headless Chromium). *Accessibility audit still to do.*
 - [x] "Plan your visit" page: safety, collecting rules, Leave No Trace. *Waiting on Chamber content: lodging, food, fuel, events.*

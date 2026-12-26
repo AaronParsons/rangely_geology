@@ -11,6 +11,9 @@ description: |
   the Green and Yampa rivers, where the Uinta Mountains' uplift exposes
   rocks spanning more than a billion years.
 
+  Around town the bedrock is the gray **Mancos Shale** and the sandstones of
+  the **Frontier Formation**, both deposited in and beside a Cretaceous seaway.
+
   The monument's famous dinosaur bone wall (Quarry Exhibit Hall) is on the
   **Utah** side near Jensen, about 30 miles west on US 40.
 themes: [stratigraphy, fossils, scenic]
@@ -27,6 +30,7 @@ access:
 links:
   - {label: "Dinosaur National Monument (NPS)", url: "https://www.nps.gov/dino/"}
 sources:
+  - "Geologic map units: Macrostrat (state geologic map compilation), via scripts/enrich_sites.py"
   - "OpenStreetMap: Dinosaur, CO"
 verify:
   - Distance and road names (Rangely–Dinosaur ~18 mi via SH 64)

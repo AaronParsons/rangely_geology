@@ -26,7 +26,7 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from check_geology import Combined  # noqa: E402
+from check_geology import COMPASS, Combined, offset  # noqa: E402
 from mp_geocode import MilepostLocator, _dist_m, co_label  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
@@ -96,6 +96,45 @@ def geology(maps, lat, lon):
     return out
 
 
+OVERLAY_ZOOM = 10   # zoom whose map units the site-page cross-reference uses
+
+
+def overlay_query(cache, lat, lon, z=OVERLAY_ZOOM):
+    """The unit the website's geologic overlay (Macrostrat carto tiles) shows at a point and zoom."""
+    k = f"mapquery:z{z}:{lat:.5f},{lon:.5f}"
+    if k not in cache.cache:
+        url = "https://macrostrat.org/api/v2/mobile/map_query?" + urllib.parse.urlencode(
+            {"lat": f"{lat:.5f}", "lng": f"{lon:.5f}", "z": z})
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                b = json.load(r)["success"]["data"].get("burwell") or []
+        except Exception as e:  # noqa: BLE001
+            print(f"  map_query failed: {e}", file=sys.stderr)
+            return None
+        u = b[0] if b else None
+        cache.cache[k] = None if not u else {
+            "map_id": u.get("map_id"), "source_id": u.get("source_id"), "name": u.get("name") or "",
+            "strat_name": u.get("strat_name") or "", "color": u.get("color") or "",
+            "age": " – ".join(x for x in dict.fromkeys([u.get("b_int_name"), u.get("t_int_name")]) if x),
+            "lith": u.get("lith") or "", "descrip": (u.get("descrip") or "")[:400]}
+        cache.dirty += 1
+    return cache.cache[k]
+
+
+def overlay_units(cache, lat, lon, radii=(500, 1500)):
+    """Units shown on the overlay at the site and around it, nearest first, with distance/direction."""
+    pts = [(0, None, lat, lon)] + [(d, b, *offset(lat, lon, d, b)) for d in radii for b in range(0, 360, 45)]
+    out = {}
+    for d, b, la, lo in pts:
+        u = overlay_query(cache, la, lo)
+        if not u or not u["name"]:
+            continue
+        if u["map_id"] not in out:
+            out[u["map_id"]] = dict(u, distance_m=d, direction="" if b is None else COMPASS[b // 45])
+    return sorted(out.values(), key=lambda u: u["distance_m"])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*")
@@ -121,11 +160,12 @@ def main():
         except Exception as e:  # noqa: BLE001
             f["land"], f["blm_acec"] = {"agency": f"lookup failed: {e}"}, []
         f["geology"] = geology(maps, lat, lon)
+        f["overlay_units"] = overlay_units(maps.ms, lat, lon)
         facts[s["id"]] = f
         h = f["highway"]
         hw = f"{h['highway']} mp {h['milepost']} ({h['distance_m']} m)" if h else "no highway within 5 km"
         print(f"{s['id']:22s} {hw:32s} {f['land'].get('agency', '')[:28]:28s} "
-              f"ACEC={f['blm_acec']}  geo={[g['name'] for g in f['geology']][:2]}")
+              f"ACEC={f['blm_acec']}  overlay={[(u['name'][:30], u['color']) for u in f['overlay_units']][:3]}")
     maps.save()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as fh:

@@ -13,8 +13,9 @@ description: |
   **Please protect these sites.** Do not touch the panels, chalk or trace
   them, or climb on the rock. Visit only the signed, developed sites.
 
-  *Geology:* the canyon walls are sandstone and mudstone layers from ancient
-  rivers and lake shores. Their smooth, varnished faces made good canvases.
+  *Geology:* the geologic map shows the canyon cut into the **Mesaverde Group**:
+  sandstone, shale and thin coal beds laid down along rivers and coastal plains
+  at the edge of a Cretaceous seaway. The smooth sandstone faces made good canvases.
 themes: [cultural, landforms, scenic]
 formations: []
 age: ""
@@ -27,6 +28,7 @@ access:
   road: paved
   notes: Developed sites with pull-offs along SH 139 (verify list with BLM White River Field Office).
 sources:
+  - "Geologic map units: Macrostrat (state geologic map compilation), via scripts/enrich_sites.py"
   - "OpenStreetMap: Canyon Pintado (historic district)"
 verify:
   - Which developed sites BLM wants promoted, and their mileposts

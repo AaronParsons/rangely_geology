@@ -1,14 +1,20 @@
 ---
 /**
- * Interactive map: site markers, tour lines, optional geologic-map overlay.
+ * Interactive map: site markers, tour lines, and a geologic-map overlay with
+ * click-to-identify and a legend of the units in view.
  * Props:
  *   siteIds  - which sites to show (default: all)
  *   tourIds  - which tour lines to show (default: all)
  *   small    - compact height for detail pages
+ *   geology  - start with the geologic map shown (default: false)
+ *   id       - element id (needed when a page has more than one map)
+ *
+ * Other page scripts can highlight a map unit by name:
+ *   window.dispatchEvent(new CustomEvent('highlightunit', { detail: 'Mancos Shale' }))
  */
 import { sitesGeoJSON, toursGeoJSON } from '../lib/data';
-interface Props { siteIds?: string[]; tourIds?: string[]; small?: boolean; id?: string }
-const { siteIds, tourIds, small = false, id = 'map' } = Astro.props;
+interface Props { siteIds?: string[]; tourIds?: string[]; small?: boolean; geology?: boolean; id?: string }
+const { siteIds, tourIds, small = false, geology = false, id = 'map' } = Astro.props;
 const sites = {
   ...sitesGeoJSON,
   features: sitesGeoJSON.features.filter((f: any) => !siteIds || siteIds.includes(f.properties.id)),
@@ -19,8 +25,11 @@ const tours = {
 };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<div>
-  <label class="legend-toggle"><input type="checkbox" data-geology-toggle={id} /> Show geologic map</label>
+<div class="map-block">
+  <label class="legend-toggle">
+    <input type="checkbox" data-geology-toggle={id} checked={geology} /> Show geologic map
+    <span class="meta" data-geology-hint={id} hidden={!geology}>Tap the map to identify a rock unit.</span>
+  </label>
   <div
     id={id}
     class:list={['map', { small }]}
@@ -31,6 +40,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     role="region"
     aria-label="Map of geology sites"
   ></div>
+  <details class="geo-legend" data-geology-legend={id} hidden={!geology} open={!small}>
+    <summary>Map units in view <span class="meta">(colors from the state geologic maps)</span></summary>
+    <ul data-legend-list></ul>
+    <p class="meta">Click a unit to highlight it on the map. Source: <a href="https://macrostrat.org" rel="noopener">Macrostrat</a>
+      compilation of state geological survey and USGS maps.</p>
+  </details>
 </div>
 
 <script>
@@ -39,12 +54,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
   maplibregl.setWorkerUrl(workerUrl);
 
-  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const esc = (s: string) =>
+    String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const swatch = (color: string) => `<span class="swatch" style="background:${esc(color)}"></span>`;
 
   for (const el of document.querySelectorAll<HTMLElement>('[data-map]')) {
     const sites = JSON.parse(el.dataset.sites!);
     const tours = JSON.parse(el.dataset.tours!);
     const base = el.dataset.base ?? '';
+    const toggle = document.querySelector<HTMLInputElement>(`[data-geology-toggle="${el.id}"]`);
+    const hint = document.querySelector<HTMLElement>(`[data-geology-hint="${el.id}"]`);
+    const legend = document.querySelector<HTMLDetailsElement>(`[data-geology-legend="${el.id}"]`);
+    const legendList = legend?.querySelector<HTMLUListElement>('[data-legend-list]');
+    let highlighted: string | null = null;
 
     const map = new maplibregl.Map({
       container: el,
@@ -57,15 +79,61 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: true }));
     map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }));
 
-    const toggle = document.querySelector<HTMLInputElement>(`[data-geology-toggle="${el.id}"]`);
+    const geologyOn = () => !!toggle?.checked;
+    const GEO_LAYERS = ['geology-fill', 'geology-lines', 'geology-highlight'];
+
+    function setHighlight(name: string | null) {
+      highlighted = name;
+      if (map.getLayer('geology-highlight'))
+        map.setFilter('geology-highlight', ['==', ['get', 'name'], name ?? '__none__']);
+      legendList?.querySelectorAll<HTMLElement>('li').forEach((li) =>
+        li.classList.toggle('active', li.dataset.name === name));
+    }
+
+    function updateLegend() {
+      if (!legendList || !geologyOn() || !map.getLayer('geology-fill')) return;
+      const units = new Map<string, { name: string; color: string; age: string; n: number }>();
+      for (const f of map.queryRenderedFeatures({ layers: ['geology-fill'] })) {
+        const p = f.properties as any;
+        const k = `${p.name}|${p.color}`;
+        const u = units.get(k) ?? { name: p.name, color: p.color, age: p.age || p.b_int || '', n: 0 };
+        u.n++;
+        units.set(k, u);
+      }
+      const list = [...units.values()].filter((u) => u.name).sort((a, b) => b.n - a.n);
+      legendList.innerHTML = list.length
+        ? list.map((u) => `<li data-name="${esc(u.name)}" tabindex="0" role="button" class="${u.name === highlighted ? 'active' : ''}">
+              ${swatch(u.color)}<span>${esc(u.name)}</span> <span class="meta">${esc(u.age)}</span></li>`).join('')
+        : '<li class="meta">Zoom in to see map units.</li>';
+    }
+
+    function setGeology(on: boolean) {
+      for (const l of GEO_LAYERS) map.getLayer(l) && map.setLayoutProperty(l, 'visibility', on ? 'visible' : 'none');
+      if (legend) legend.hidden = !on;
+      if (hint) hint.hidden = !on;
+      if (on) map.once('idle', updateLegend);
+    }
+
     map.on('load', () => {
-      // Geologic map overlay (Macrostrat composite of state/USGS maps), off by default
+      // Geologic map overlay: Macrostrat vector tiles (state geological survey / USGS maps).
+      // Each polygon carries its unit name, color, age and lithology.
       map.addSource('geology', {
-        type: 'raster', tiles: ['https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png'], tileSize: 256,
+        type: 'vector', tiles: ['https://tiles.macrostrat.org/carto/{z}/{x}/{y}.mvt'], maxzoom: 14,
         attribution: 'Geology © <a href="https://macrostrat.org">Macrostrat</a>',
       });
-      map.addLayer({ id: 'geology', type: 'raster', source: 'geology', paint: { 'raster-opacity': 0.55 },
-        layout: { visibility: toggle?.checked ? 'visible' : 'none' } });
+      // draw geology under the basemap's labels so place names stay readable
+      const firstSymbol = map.getStyle().layers.find((l) => l.type === 'symbol')?.id;
+      map.addLayer({ id: 'geology-fill', type: 'fill', source: 'geology', 'source-layer': 'units',
+        paint: { 'fill-color': ['coalesce', ['get', 'color'], '#cccccc'], 'fill-opacity': 0.6 },
+        layout: { visibility: 'none' } }, firstSymbol);
+      map.addLayer({ id: 'geology-lines', type: 'line', source: 'geology', 'source-layer': 'lines',
+        paint: { 'line-color': '#5a3a2a', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.4, 13, 1.4],
+                 'line-opacity': 0.7 },
+        layout: { visibility: 'none' } }, firstSymbol);
+      map.addLayer({ id: 'geology-highlight', type: 'line', source: 'geology', 'source-layer': 'units',
+        filter: ['==', ['get', 'name'], '__none__'],
+        paint: { 'line-color': '#111', 'line-width': 2.5 },
+        layout: { visibility: 'none' } }, firstSymbol);
 
       map.addSource('tours', { type: 'geojson', data: tours });
       map.addLayer({ id: 'tour-casing', type: 'line', source: 'tours',
@@ -92,28 +160,74 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       for (const f of tours.features) for (const line of f.geometry.coordinates) for (const c of line) b.extend(c);
       if (!b.isEmpty()) map.fitBounds(b, { padding: 50, maxZoom: 12, duration: 0 });
 
-      map.on('click', 'site-points', (e) => {
-        const p = e.features![0].properties as any;
-        const approx = p.approximate_location ? '<p class="meta">Approximate location</p>' : '';
-        new maplibregl.Popup({ offset: 10 })
-          .setLngLat((e.features![0].geometry as any).coordinates)
-          .setHTML(`<strong>${esc(p.name)}</strong><p>${esc(p.summary)}</p>${approx}
-                    <a href="${base}/sites/${p.id}/">More about this stop →</a>`)
+      setGeology(geologyOn());
+
+      // One click handler: a site marker wins; otherwise identify the geologic unit
+      map.on('click', (e) => {
+        const site = map.queryRenderedFeatures(e.point, { layers: ['site-points'] })[0];
+        if (site) {
+          const p = site.properties as any;
+          const approx = p.approximate_location ? '<p class="meta">Approximate location</p>' : '';
+          new maplibregl.Popup({ offset: 10 })
+            .setLngLat((site.geometry as any).coordinates)
+            .setHTML(`<strong>${esc(p.name)}</strong><p>${esc(p.summary)}</p>${approx}
+                      <a href="${base}/sites/${p.id}/">More about this stop →</a>`)
+            .addTo(map);
+          return;
+        }
+        if (!geologyOn()) return;
+        const unit = map.queryRenderedFeatures(e.point, { layers: ['geology-fill'] })[0];
+        if (!unit) return;
+        const p = unit.properties as any;
+        const age = p.b_int && p.t_int && p.b_int !== p.t_int ? `${p.b_int} – ${p.t_int}` : (p.b_int || p.age || '');
+        const descrip = p.descrip ? `<p class="meta">${esc(String(p.descrip).slice(0, 220))}${String(p.descrip).length > 220 ? '…' : ''}</p>` : '';
+        const popup = new maplibregl.Popup({ maxWidth: '300px' })
+          .setLngLat(e.lngLat)
+          .setHTML(`<div class="unit-pop">${swatch(p.color)}<strong data-unit-title>${esc(p.name)}</strong></div>
+                    <p>${esc(age)}${p.lith ? ` · ${esc(p.lith)}` : ''}</p>${descrip}`)
           .addTo(map);
+        setHighlight(p.name);
+        // Some map units have terse names ("Upper part"); ask Macrostrat for the full stratigraphic name.
+        if (String(p.name).split(/\s+/).length <= 3) {
+          const z = Math.round(map.getZoom());
+          fetch(`https://macrostrat.org/api/v2/mobile/map_query?lat=${e.lngLat.lat.toFixed(5)}&lng=${e.lngLat.lng.toFixed(5)}&z=${z}`)
+            .then((r) => r.json())
+            .then((j) => {
+              const full = j?.success?.data?.burwell?.[0]?.strat_name;
+              const title = popup.getElement()?.querySelector('[data-unit-title]');
+              if (full && title && full.length > String(p.name).length) title.textContent = full;
+            })
+            .catch(() => {});
+        }
       });
-      map.on('mouseenter', 'site-points', () => (map.getCanvas().style.cursor = 'pointer'));
-      map.on('mouseleave', 'site-points', () => (map.getCanvas().style.cursor = ''));
+      for (const layer of ['site-points']) {
+        map.on('mouseenter', layer, () => (map.getCanvas().style.cursor = 'pointer'));
+        map.on('mouseleave', layer, () => (map.getCanvas().style.cursor = ''));
+      }
+      map.on('moveend', () => map.once('idle', updateLegend));
     });
 
-    // geology toggle (state is also applied when the map finishes loading)
-    toggle?.addEventListener('change', () =>
-      map.getLayer('geology') && map.setLayoutProperty('geology', 'visibility', toggle.checked ? 'visible' : 'none'));
+    toggle?.addEventListener('change', () => setGeology(toggle.checked));
 
-    // theme filter events from the page: detail = list of site ids to show, or null for all
+    legendList?.addEventListener('click', (ev) => {
+      const li = (ev.target as HTMLElement).closest<HTMLElement>('li[data-name]');
+      if (li) setHighlight(highlighted === li.dataset.name ? null : li.dataset.name!);
+    });
+    legendList?.addEventListener('keydown', (ev) => {
+      if ((ev as KeyboardEvent).key === 'Enter') (ev.target as HTMLElement).click();
+    });
+
+    // page-level events
     window.addEventListener('sitefilter', (ev: Event) => {
       const ids = (ev as CustomEvent<string[] | null>).detail;
       const filter: any = ids ? ['in', ['get', 'id'], ['literal', ids]] : null;
       for (const layer of ['site-points', 'site-labels']) map.getLayer(layer) && map.setFilter(layer, filter);
+    });
+    window.addEventListener('highlightunit', (ev: Event) => {
+      const name = (ev as CustomEvent<string | null>).detail;
+      if (toggle && !toggle.checked) { toggle.checked = true; setGeology(true); }
+      setHighlight(name);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
 </script>

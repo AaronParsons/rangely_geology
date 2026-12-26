@@ -29,7 +29,45 @@
    "unit": "Bureau of Land Management CO"
   },
   "lat": 39.94804,
-  "lon": -108.76045
+  "lon": -108.76045,
+  "overlay_units": [
+   {
+    "age": "Cretaceous",
+    "color": "#82c02c",
+    "descrip": "Light-gray and brown massive sandstone, gray shale, and some coal. Upper boundary is approximately same horizon as top of Trout Creek Sandstone Member of the Iles Formation.",
+    "direction": "",
+    "distance_m": 0,
+    "lith": "clastic; sandstone; shale; coal (minor)",
+    "map_id": 2699443,
+    "name": "Lower part of the Mesaverde Group",
+    "source_id": 128,
+    "strat_name": "Mesaverde Group"
+   },
+   {
+    "age": "Cretaceous",
+    "color": "#A6D84A",
+    "descrip": "Brown and yellowish-gray massive sandstone and gray shale. Lower part contains coal beds of Douglas Creek area. Near base is a zone that has been reddened by burning of coal beds.",
+    "direction": "N",
+    "distance_m": 500,
+    "lith": "clastic; sandstone; shale; coal",
+    "map_id": 2699519,
+    "name": "Upper part of the Mesaverde Group",
+    "source_id": 128,
+    "strat_name": "Mesaverde Group"
+   },
+   {
+    "age": "Quaternary",
+    "color": "#d6e165",
+    "descrip": "Gravel, sand, and silt in stream valleys and alluvial fans.",
+    "direction": "S",
+    "distance_m": 500,
+    "lith": "unconsolidated; alluvium; mixed",
+    "map_id": 2699843,
+    "name": "Alluvium",
+    "source_id": 128,
+    "strat_name": ""
+   }
+  ]
  },
  "cathedral-bluffs": {
   "blm_acec": [],
@@ -61,7 +99,69 @@
    "unit": null
   },
   "lat": 39.85331,
-  "lon": -108.61454
+  "lon": -108.61454,
+  "overlay_units": [
+   {
+    "age": "Tertiary",
+    "color": "#FDB46C",
+    "descrip": "Gray marlstone and dark-gray oil shale, some yellow-brown sandstone, siltstone, and tuff.",
+    "direction": "",
+    "distance_m": 0,
+    "lith": "sedimentary; carbonate; marlstone; siltstone; oil shale",
+    "map_id": 2699449,
+    "name": "Parachute Creek Member of the Green River Formation",
+    "source_id": 128,
+    "strat_name": "Parachute Creek Member"
+   },
+   {
+    "age": "Tertiary",
+    "color": "#dc9d55",
+    "descrip": "Dark-brown and gray flaky shale and brown sandstone and limestone.",
+    "direction": "SW",
+    "distance_m": 500,
+    "lith": "clastic; sandstone; siltstone",
+    "map_id": 2699847,
+    "name": "Garden Gulch Member of the Green River Formation",
+    "source_id": 128,
+    "strat_name": "Garden Gulch Member"
+   },
+   {
+    "age": "Tertiary",
+    "color": "#ddba93",
+    "descrip": "Gray marlstone and yellow-brown siltstone and sandstone.",
+    "direction": "NE",
+    "distance_m": 1500,
+    "lith": "sedimentary; carbonate; marlstone; siltstone; sandstone",
+    "map_id": 2700054,
+    "name": "Evacuation Creek Member of the Green River Formation",
+    "source_id": 128,
+    "strat_name": "Evacuation Creek Member"
+   },
+   {
+    "age": "Tertiary",
+    "color": "#ff9941",
+    "descrip": "Brown and gray sandstone and siltstone, green shale, and brown oolitic limestone.",
+    "direction": "SW",
+    "distance_m": 1500,
+    "lith": "sedimentary; clastic; sandstone; siltstone",
+    "map_id": 2699919,
+    "name": "Douglas Creek Member of the Green River Formation",
+    "source_id": 128,
+    "strat_name": "Douglas Creek Member"
+   },
+   {
+    "age": "Tertiary",
+    "color": "#FDB46C",
+    "descrip": "Red, gray, and brown sandstone and siltstone and red, gray, and green shale; conglomerate (Ohio Creek Formation) at base",
+    "direction": "W",
+    "distance_m": 1500,
+    "lith": "sedimentary; clastic; sandstone; siltstone",
+    "map_id": 2699912,
+    "name": "Wasatch Formation and Ohio Creek Formation",
+    "source_id": 128,
+    "strat_name": "Wasatch Formation; Ohio Creek Formation"
+   }
+  ]
  },
  "dinosaur-gateway": {
   "blm_acec": [],
@@ -99,7 +199,93 @@
    "unit": null
   },
   "lat": 40.24291,
-  "lon": -109.00925
+  "lon": -109.00925,
+  "overlay_units": [
+   {
+    "age": "Holocene",
+    "color": "#f4f3f3",
+    "descrip": "Unconsolidated alluvial mud, silt, and sand mixed with windblown sand and silt; many of these deposits are in tributary stream channels of the Green River, along smaller streams, and in other intermittent stream drainages and locally grade into Qac; less than 10 m thick.",
+    "direction": "",
+    "distance_m": 0,
+    "lith": "",
+    "map_id": 2392787,
+    "name": "mixed alluvium and eolian deposits",
+    "source_id": 56,
+    "strat_name": ""
+   },
+   {
+    "age": "Late Cretaceous",
+    "color": "#56cc18",
+    "descrip": "Upper part resistant, light-brown to light-gray and yellow, fine-grained and ripple-marked sandstone with local petrified wood and fossils; lower part soft, light- to dark-gray calcareous shale; may include minor limestone and coal beds in the lower part; exposed thickness 50-85 m, but as much as 100 m thick in subsurface of Uinta Basin.",
+    "direction": "N",
+    "distance_m": 500,
+    "lith": "",
+    "map_id": 2392892,
+    "name": "Frontier Formation",
+    "source_id": 56,
+    "strat_name": "Frontier Formation"
+   },
+   {
+    "age": "Late Cretaceous",
+    "color": "#7ee000",
+    "descrip": "Dark-gray, soft, slope-forming, calcareous shale containing beds of siltstone and bentonitic clay; 1,360-1,700 m thick.",
+    "direction": "NW",
+    "distance_m": 500,
+    "lith": "",
+    "map_id": 2392903,
+    "name": "Mancos Shale",
+    "source_id": 56,
+    "strat_name": ""
+   },
+   {
+    "age": "Middle Jurassic",
+    "color": "#00dbf2",
+    "descrip": "Medium- to dark-red, green, and gray sandy shale, sandstone, siltstone, limestone, and gypsum; upper part is mostly slope-forming red shale, siltstone, and sandstone underlain by a middle gypsiferous unit; lower part is mostly red siltstone and thin, ledge-forming limestone, which is commonly oolitic and fossiliferous; 85-140 m thick.",
+    "direction": "N",
+    "distance_m": 1500,
+    "lith": "",
+    "map_id": 2391551,
+    "name": "Carmel Formation",
+    "source_id": 56,
+    "strat_name": "Carmel Formation"
+   },
+   {
+    "age": "Jurassic",
+    "color": "#eef7f9",
+    "descrip": "In extreme southwestern Moffat County, includes thin wedge of Carmel Formation (red siltstone and sandstone) beneath Entrada",
+    "direction": "NE",
+    "distance_m": 1500,
+    "lith": "sandstone, siltstone",
+    "map_id": 3922233,
+    "name": "Morrison, Curtis, and Entrada Formations",
+    "source_id": 492,
+    "strat_name": "Morrison, Curtis, and Entrada Formations"
+   },
+   {
+    "age": "Cretaceous",
+    "color": "#93d055",
+    "descrip": "Northwest and west-central: intertongues complexly with units of overlying Mesaverde Group or Formation; lower part consists of a calcareous Niobrara equivalent and Frontier Sandstone and Mowry Shale Members; in areas where the Frontier and Mowry Members (Kmfm), or these and the Dakota Sandstone (Kfd) are distinguished, map unit (Km) consists of shale above Frontier Member. Southwest: lower part c",
+    "direction": "E",
+    "distance_m": 1500,
+    "lith": "shale, sandstone",
+    "map_id": 3922092,
+    "name": "Mancos Shale",
+    "source_id": 492,
+    "strat_name": "Mancos Shale"
+   },
+   {
+    "age": "Cretaceous",
+    "color": "#93d055",
+    "descrip": "Northwest and west-central: intertongues complexly with units of overlying Mesaverde Group or Formation; lower part consists of a calcareous Niobrara equivalent and Frontier Sandstone and Mowry Shale Members; in areas where the Frontier and Mowry Members (Kmfm), or these and the Dakota Sandstone (Kfd) are distinguished, map unit (Km) consists of shale above Frontier Member. Southwest: lower part c",
+    "direction": "SE",
+    "distance_m": 1500,
+    "lith": "shale, sandstone",
+    "map_id": 3921999,
+    "name": "Mancos Shale",
+    "source_id": 492,
+    "strat_name": "Mancos Shale"
+   }
+  ]
  },
  "douglas-pass": {
   "blm_acec": [],
@@ -137,7 +323,57 @@
    "unit": null
   },
   "lat": 39.59771,
-  "lon": -108.80494
+  "lon": -108.80494,
+  "overlay_units": [
+   {
+    "age": "Tertiary",
+    "color": "#ff9941",
+    "descrip": "Brown and gray sandstone and siltstone, green shale, and brown oolitic limestone.",
+    "direction": "",
+    "distance_m": 0,
+    "lith": "sedimentary; clastic; sandstone; siltstone",
+    "map_id": 2699919,
+    "name": "Douglas Creek Member of the Green River Formation",
+    "source_id": 128,
+    "strat_name": "Douglas Creek Member"
+   },
+   {
+    "age": "Tertiary",
+    "color": "#FDB46C",
+    "descrip": "Red, gray, and brown sandstone and siltstone and red, gray, and green shale; conglomerate (Ohio Creek Formation) at base",
+    "direction": "S",
+    "distance_m": 500,
+    "lith": "sedimentary; clastic; sandstone; siltstone",
+    "map_id": 2699729,
+    "name": "Wasatch Formation and Ohio Creek Formation",
+    "source_id": 128,
+    "strat_name": "Wasatch Formation; Ohio Creek Formation"
+   },
+   {
+    "age": "Tertiary",
+    "color": "#ffb259",
+    "descrip": "Brown and gray sandstone and siltstone and red, green, and gray shale.",
+    "direction": "N",
+    "distance_m": 1500,
+    "lith": "clastic; sandstone; siltstone",
+    "map_id": 2700108,
+    "name": "Main body of the Wasatch Formation",
+    "source_id": 128,
+    "strat_name": "Wasatch Formation"
+   },
+   {
+    "age": "Cretaceous",
+    "color": "#89de00",
+    "descrip": "Buff and gray medium- to coarse-grained massive cliff-forming sandstone and gray to greenish-gray shale. Thickness 375 to 1,400 ft.",
+    "direction": "SE",
+    "distance_m": 1500,
+    "lith": "clastic; sandstone; shale",
+    "map_id": 2699560,
+    "name": "Hunter Canyon Formation of the Mesaverde Group",
+    "source_id": 128,
+    "strat_name": "Hunter Canyon Formation"
+   }
+  ]
  },
  "kenney-reservoir": {
   "blm_acec": [
@@ -165,7 +401,69 @@
    "unit": "Bureau of Land Management CO"
   },
   "lat": 40.1073,
-  "lon": -108.71207
+  "lon": -108.71207,
+  "overlay_units": [
+   {
+    "age": "Quaternary",
+    "color": "#e2f18c",
+    "descrip": "Includes Piney Creek Alluvium and younger deposits",
+    "direction": "",
+    "distance_m": 0,
+    "lith": "",
+    "map_id": 3914045,
+    "name": "Modern alluvium",
+    "source_id": 492,
+    "strat_name": "Modern alluvium"
+   },
+   {
+    "age": "Cretaceous",
+    "color": "#8ce62b",
+    "descrip": "Sego Sandstone, Buck Tongue of Mancos Shale, and Castlegate Sandstone",
+    "direction": "NE",
+    "distance_m": 500,
+    "lith": "sandstone, shale",
+    "map_id": 3921783,
+    "name": "Sego Sandstone, Buck Tongue of Mancos Shale, and Castlegate Sandstone",
+    "source_id": 492,
+    "strat_name": "Sego Sandstone, Buck Tongue of Mancos Shale, and Castlegate Sandstone"
+   },
+   {
+    "age": "Cretaceous",
+    "color": "#9df840",
+    "descrip": "Sandstone and shale. Trout Creek Sandstone Member at top; coal beds in upper half",
+    "direction": "SE",
+    "distance_m": 500,
+    "lith": "coal, sandstone, shale",
+    "map_id": 3921803,
+    "name": "Iles Formation",
+    "source_id": 492,
+    "strat_name": "Iles Formation"
+   },
+   {
+    "age": "Cretaceous",
+    "color": "#93d055",
+    "descrip": "Northwest and west-central: intertongues complexly with units of overlying Mesaverde Group or Formation; lower part consists of a calcareous Niobrara equivalent and Frontier Sandstone and Mowry Shale Members; in areas where the Frontier and Mowry Members (Kmfm), or these and the Dakota Sandstone (Kfd) are distinguished, map unit (Km) consists of shale above Frontier Member. Southwest: lower part c",
+    "direction": "SW",
+    "distance_m": 500,
+    "lith": "shale, sandstone",
+    "map_id": 3921761,
+    "name": "Mancos Shale",
+    "source_id": 492,
+    "strat_name": "Mancos Shale"
+   },
+   {
+    "age": "Cretaceous",
+    "color": "#8ce62b",
+    "descrip": "Sego Sandstone, Buck Tongue of Mancos Shale, and Castlegate Sandstone",
+    "direction": "NW",
+    "distance_m": 1500,
+    "lith": "sandstone, shale",
+    "map_id": 3921926,
+    "name": "Sego Sandstone, Buck Tongue of Mancos Shale, and Castlegate Sandstone",
+    "source_id": 492,
+    "strat_name": "Sego Sandstone, Buck Tongue of Mancos Shale, and Castlegate Sandstone"
+   }
+  ]
  },
  "rangely-oil-field": {
   "blm_acec": [],
@@ -197,7 +495,45 @@
    "unit": null
   },
   "lat": 40.08748,
-  "lon": -108.80483
+  "lon": -108.80483,
+  "overlay_units": [
+   {
+    "age": "Cretaceous",
+    "color": "#93d055",
+    "descrip": "Northwest and west-central: intertongues complexly with units of overlying Mesaverde Group or Formation; lower part consists of a calcareous Niobrara equivalent and Frontier Sandstone and Mowry Shale Members; in areas where the Frontier and Mowry Members (Kmfm), or these and the Dakota Sandstone (Kfd) are distinguished, map unit (Km) consists of shale above Frontier Member. Southwest: lower part c",
+    "direction": "",
+    "distance_m": 0,
+    "lith": "shale, sandstone",
+    "map_id": 3921747,
+    "name": "Mancos Shale",
+    "source_id": 492,
+    "strat_name": "Mancos Shale"
+   },
+   {
+    "age": "Quaternary",
+    "color": "#e2f18c",
+    "descrip": "Includes Piney Creek Alluvium and younger deposits",
+    "direction": "N",
+    "distance_m": 500,
+    "lith": "",
+    "map_id": 3914045,
+    "name": "Modern alluvium",
+    "source_id": 492,
+    "strat_name": "Modern alluvium"
+   },
+   {
+    "age": "Cretaceous",
+    "color": "#8ce62b",
+    "descrip": "Sego Sandstone, Buck Tongue of Mancos Shale, and Castlegate Sandstone",
+    "direction": "S",
+    "distance_m": 1500,
+    "lith": "sandstone, shale",
+    "map_id": 3921712,
+    "name": "Sego Sandstone, Buck Tongue of Mancos Shale, and Castlegate Sandstone",
+    "source_id": 492,
+    "strat_name": "Sego Sandstone, Buck Tongue of Mancos Shale, and Castlegate Sandstone"
+   }
+  ]
  },
  "raven-ridge": {
   "blm_acec": [
@@ -237,6 +573,92 @@
    "unit": "Bureau of Land Management CO"
   },
   "lat": 40.17018,
-  "lon": -109.04348
+  "lon": -109.04348,
+  "overlay_units": [
+   {
+    "age": "Eocene",
+    "color": "#FCA773",
+    "descrip": "Soft to moderately resistant, light- to medium-gray, light- to medium-brown, yellow, and light-gray siltstone, sandstone, shale, and cherty and oolitic limestone; base is light-brown ostracodal limestone of Long Point Bed (Johnson, 1984); unconformably overlain by the Duchesne Formation near Spring Hollow along the Green River; exposed thickness 0-150 m, but 284-425 m thick in subsurface of Uinta ",
+    "direction": "",
+    "distance_m": 0,
+    "lith": "",
+    "map_id": 2392096,
+    "name": "Douglas Creek Member of Green River Formation",
+    "source_id": 56,
+    "strat_name": "Douglas Creek Member"
+   },
+   {
+    "age": "Pleistocene \u2013 Holocene",
+    "color": "#ebfd4c",
+    "descrip": "Variably consolidated, poorly to moderately sorted sand, gravel, cobbles, and boulders deposited on near-planar bedrock surfaces; more than one level recognized but not subdivided so deposits of different ages can share a common boundary; poorly to well-developed soil profile developed in all levels with the best-developed profile in the topographically highest deposit; less than 2 m thick.",
+    "direction": "N",
+    "distance_m": 500,
+    "lith": "",
+    "map_id": 2392401,
+    "name": "Piedmont alluvium, undivided",
+    "source_id": 56,
+    "strat_name": ""
+   },
+   {
+    "age": "Late Cretaceous",
+    "color": "#b5f360",
+    "descrip": "Moderately resistant, light-gray to pale-grayish-orange, fine-grained, lenticular cross-bedded sandstone with carbonaceous shale and thick coal beds; may include beds of the Tuscher, Farrer, and Neslen Formations; exposed thickness 450-550 m, but as much as 695 m thick in subsurface of Uinta Basin.",
+    "direction": "NE",
+    "distance_m": 500,
+    "lith": "",
+    "map_id": 2392142,
+    "name": "upper unit of Mesaverde Group",
+    "source_id": 56,
+    "strat_name": "Mesaverde Group"
+   },
+   {
+    "age": "Pleistocene \u2013 Holocene",
+    "color": "#dee96d",
+    "descrip": "Unconsolidated and unstratified angular rock fragments that accumulate at the base of cliffs. Colluvium is a locally significant part of this deposit; less than 5 m thick.",
+    "direction": "S",
+    "distance_m": 500,
+    "lith": "",
+    "map_id": 2393062,
+    "name": "talus deposits",
+    "source_id": 56,
+    "strat_name": ""
+   },
+   {
+    "age": "Holocene",
+    "color": "#e2d9c7",
+    "descrip": "Unconsolidated mud, silt, sand, and gravel in intermittent stream drainages and in areas of low topographic relief. On the Mancos Shale or other soft formations, this unit is mostly reworked mud; locally grade into Qae, Qaf, and Qal; less than 10 m thick.",
+    "direction": "W",
+    "distance_m": 500,
+    "lith": "",
+    "map_id": 2390989,
+    "name": "mixed alluvium and colluvium",
+    "source_id": 56,
+    "strat_name": ""
+   },
+   {
+    "age": "Pleistocene \u2013 Holocene",
+    "color": "#ebfd4c",
+    "descrip": "Variably consolidated, poorly to moderately sorted sand, gravel, cobbles, and boulders deposited on near-planar bedrock surfaces; more than one level recognized but not subdivided so deposits of different ages can share a common boundary; poorly to well-developed soil profile developed in all levels with the best-developed profile in the topographically highest deposit; less than 2 m thick.",
+    "direction": "S",
+    "distance_m": 1500,
+    "lith": "",
+    "map_id": 2391011,
+    "name": "Piedmont alluvium, undivided",
+    "source_id": 56,
+    "strat_name": ""
+   },
+   {
+    "age": "Eocene",
+    "color": "#FDB46C",
+    "descrip": "Moderately resistant, light- to medium-gray, light- to medium-brown, yellow, organic-rich marlstone, siltstone, sandstone, and oolitic limestone; contains pods of nahcolite, some of which have been leached leaving cavities; includes the Mahogany oil-shale zone; upper part intertongues with overlying Uinta Formation near the White River drainage in the southeast part of the quadrangle but pinches o",
+    "direction": "W",
+    "distance_m": 1500,
+    "lith": "",
+    "map_id": 2391729,
+    "name": "Parachute Creek Member of Green River Formation",
+    "source_id": 56,
+    "strat_name": "Parachute Creek Member"
+   }
+  ]
  }
 }
