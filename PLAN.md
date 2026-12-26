@@ -139,12 +139,49 @@ Keep it **static, cheap and low-maintenance**, so a small town can host it for y
 
 ### Phase 1: Data foundation (3–4 weeks)
 - [x] Download CDOT and UDOT milepoint data; build the milepost → lat/lon geocoder (`scripts/mp_geocode.py`).
-- [ ] Add **cumulative-mileage anchoring** to the geocoder: an anchor milepost plus direction, re-anchored at junctions.
-- [ ] Add **reverse lookup** (lat/lon → route + milepost) for field-collected points.
-- [ ] Download CDOT Local Roads and BLM surface management (land status) for Rio Blanco and Garfield counties. Add the CGS/USGS geologic map for the area.
+- [x] **Cumulative-mileage anchoring.** `scripts/geocode_log.py` ties the log to several anchors (junctions, known mileposts, known points). It stretches the log between anchors to correct odometer error.
+- [x] **Reverse lookup** (lat/lon → route + milepost) and a **junction finder**: `nearest()` and `junction()` in `mp_geocode.py`.
+- [x] **Road-log text extraction** (`scripts/parse_road_log.py`): column-style logs from `pdftotext -layout`. Uses the "remaining miles" column, when present, to check the extracted mileages.
+- [x] **Geology position check** (`scripts/check_geology.py`; see §7a).
+- [x] Run the full pipeline on a test case and record the error rates. Test case: UGS OFR-181 (US 6, Spanish Fork–Price). 40 of 41 checkable entries agree with the geologic map; see `test_cases/ugs_ofr181_us6/README.md`.
+- [ ] Download CDOT Local Roads and BLM surface management (land status) for Rio Blanco and Garfield counties.
+- [ ] Get **detailed local geologic maps** for the Rangely corridors (see §7a). The statewide 1:500,000 maps are only a first pass.
 - [ ] Find and acquire road logs covering SH 64, SH 139 and US 40 (see the content gap in §3).
 - [ ] Build the site schema and a validation script (required fields, coordinates inside the study area, sensitivity flag set).
 - [ ] Draft 15–25 candidate sites in the spreadsheet.
+
+### 7a. Position checking against geologic maps
+
+Idea: check each geocoded point by comparing the formation named in the road log with the unit mapped at that point on the state geological survey's map. Disagreement flags a bad coordinate, a mileage anchor that has drifted, or an extraction error.
+
+**Pipeline:** `parse_road_log.py` → `geocode_log.py` → `check_geology.py`. The check writes a `match` value for each entry:
+- `exact`: the formation named in the text is mapped at the point.
+- `nearby`: it is mapped within 300 or 800 m, with distance and direction reported.
+- `group`: the text names a member or formation, and the map shows the group that contains it, e.g. Castlegate Sandstone inside the Mesaverde Group.
+- `age`: no name match, but the geologic age in the text matches the map unit.
+- `mismatch`: review in the field.
+- `no_geology_in_text`: nothing to compare.
+
+**Interpreting results:**
+- Treat `nearby` as a pass. Map contacts are approximate, roads follow alluvial valleys, and logs often describe cliffs across the valley.
+- A **run** of mismatches all offset the same way points to a mileage-anchor problem, not to individual bad points.
+
+**Map sources, coarse to detailed:**
+
+| Source | Scale | Coverage | Status |
+|---|---|---|---|
+| Macrostrat API (USGS State Geologic Map Compilation; Tweto 1979 Colorado; Utah 1:500k). Flyover Country uses the same data. | ~1:500k | Both states, seamless | Implemented (`--sources macrostrat`) |
+| UGS 7.5′ quadrangle map service | 1:24k | Utah, about 100 quads, patchy | Implemented (`--sources ugs24k`) |
+| UGS 30′×60′ quadrangle service | 1:62.5k–1:100k | Utah | Needs an access token; request from UGS |
+| CGS 30′×60′ GeMS datasets (OF-22-12D…18D: Craig, Delta, Grand Junction, Meeker, Montrose, Steamboat, Walden) | 1:100k merged with CGS 1:24k | W. Colorado, but **not the Rangely sheet** | To download (GIS packages) |
+| USGS 7.5′ quads near Rangely: Rangely (GQ-903, Cullins 1971), Rangely NE (OF 80-274), Douglas Pass (MF-1772), Rio Blanco (MF-1816); CGS Rattlesnake Mesa (OF-13-06) | 1:24k | Rangely corridors | Scanned PDFs: georeference and digitize along SH 64/139, or ask CGS/USGS for digital versions |
+| USGS Craig 1°×2° (Tweto 1976) and Grand Junction 1°×2° GIS data | 1:250k | NW Colorado | To download |
+
+**Next steps:**
+- [ ] Load local GIS datasets (GeMS/shapefile) as a provider in `check_geology.py`, so CGS and USGS downloads work offline.
+- [ ] Georeference the Rangely-area 1:24k quads along SH 64 and SH 139 (corridors about 1 mile wide are enough).
+- [ ] Add a list of unit names that mean the same thing, per area (e.g. Burro Canyon Fm ≈ Dakota; Colton Fm = Wasatch tongue).
+- [ ] Show the mapped unit on each website site page ("Rocks at this stop").
 
 ### Phase 2: MVP website (4–6 weeks)
 - [ ] Map page: clustered markers, filters by theme and access type, a popup with summary and photo, and a link to the site page.
@@ -212,9 +249,14 @@ gis/                        ← CDOT/UDOT milepoint layers (GeoJSON, WGS84)
 milepost_lookup/            ← flat CSV lookup tables
 scripts/
   fetch_arcgis_layer.py     ← download any ArcGIS REST layer
-  mp_geocode.py             ← milepost → lat/lon
+  mp_geocode.py             ← milepost ↔ lat/lon, junction finder, log-mileage anchoring
+  parse_road_log.py         ← extract entries from column-style road-log text
+  geocode_log.py            ← anchored cumulative mileage → milepost → lat/lon
+  check_geology.py          ← compare each point with mapped geologic units
   build_workbook.py         ← rebuild the spreadsheet
   (planned) validate_sites.py, export_geojson.py
+test_cases/                 ← end-to-end pipeline tests with results (source text not for publication)
+cache/                      ← geologic-map API lookups (rebuildable)
 content/                    ← (planned) sites/ and tours/ source data, photos
 site/                       ← (planned) website source
 ```
@@ -238,3 +280,5 @@ site/                       ← (planned) website source
 |---|---|---|
 | 2026-12-25 | Use CDOT/UDOT official 0.1-mile milepoint layers to geocode road-log entries | Free, authoritative and statewide; matches how road logs reference highways |
 | 2026-12-25 | Recommend a static site plus MapLibre | Low cost, low maintenance, works offline, no vendor lock-in |
+| 2026-12-25 | Check positions against geologic maps (Macrostrat + UGS 1:24k first; local CGS/USGS maps next) | An independent check on geocoding. Generic sources (as in Flyover Country) are a first pass; detailed local maps are needed for Rangely |
+| 2026-12-25 | First test case: UGS OFR-181 on US 6 (Utah) | No free road log for the Rangely corridors found yet. It is free, on one highway, has a two-way mileage check, and crosses many units |

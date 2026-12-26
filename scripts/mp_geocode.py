@@ -152,12 +152,100 @@ class MilepostLocator:
         print("wrote utah_udot_milepost_signs_physical.csv")
 
 
+    # ---- reverse lookups (used for anchoring cumulative-mileage logs) ----
+    def _route_ids(self, state, route):
+        state = state.upper()
+        rid = self.route_id(state, route)
+        if state == "CO" and not str(route).strip()[-1:].isalpha():
+            return [k for k in self.tables[state] if k[:3] == rid[:3]]
+        return [rid] if rid in self.tables[state] else []
+
+    def nearest(self, state, route, lat, lon):
+        """Milepost on `route` closest to (lat, lon): returns (milepost, distance_m, route_id)."""
+        best = None
+        for rid in self._route_ids(state, route):
+            ms, xy = self.tables[state.upper()][rid]
+            for i in range(len(ms)):
+                d = _dist_m(lat, lon, *xy[i])
+                if best is None or d < best[1]:
+                    best = (ms[i], d, rid, i)
+        if best is None:
+            return None
+        # refine by projecting onto the neighbouring segments
+        m, d, rid, i = best
+        ms, xy = self.tables[state.upper()][rid]
+        for j in (i - 1, i):
+            if 0 <= j < len(ms) - 1 and ms[j + 1] - ms[j] < 0.6:
+                f, dd = _project(lat, lon, xy[j], xy[j + 1])
+                if dd < d:
+                    m, d = ms[j] + f * (ms[j + 1] - ms[j]), dd
+        return (m, d, rid)
+
+    def junction(self, state, route, other_route, near=None, max_km=50):
+        """Milepost on `route` where it meets `other_route` (closest approach).
+
+        near=(lat, lon) restricts the search to within max_km of that point, for
+        routes that meet more than once.  Returns (milepost, gap_m, route_id).
+        """
+        best = None
+        for oid in self._route_ids(state, other_route):
+            ms, xy = self.tables[state.upper()][oid]
+            for k in range(0, len(ms)):
+                la, lo = xy[k]
+                if near and _dist_m(la, lo, *near) > max_km * 1000:
+                    continue
+                r = self.nearest(state, route, la, lo)
+                if r and (best is None or r[1] < best[1]):
+                    best = r
+        return best
+
+
+def _dist_m(la1, lo1, la2, lo2):
+    import math
+    k = math.cos(math.radians((la1 + la2) / 2))
+    return 111320.0 * math.hypot(la2 - la1, (lo2 - lo1) * k)
+
+
+def _project(lat, lon, a, b):
+    """Fraction along segment a->b of the closest point to (lat, lon), and its distance in m."""
+    import math
+    k = math.cos(math.radians(lat))
+    ax, ay, bx, by, px, py = a[1] * k, a[0], b[1] * k, b[0], lon * k, lat
+    dx, dy = bx - ax, by - ay
+    L = dx * dx + dy * dy
+    f = 0.0 if L == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L))
+    cx, cy = ax + f * dx, ay + f * dy
+    return f, 111320.0 * math.hypot(px - cx, py - cy)
+
+
 def offset_to_milepost(log_mi, anchor_log_mi, anchor_mp, direction=+1):
     """Convert cumulative road-log mileage to a highway milepost.
 
     direction = +1 if mileposts increase in the direction of travel, -1 otherwise.
     """
     return anchor_mp + direction * (log_mi - anchor_log_mi)
+
+
+def log_to_milepost(log_mi, anchors):
+    """Piecewise-linear conversion of road-log mileage to highway milepost.
+
+    anchors: list of (log_mi, milepost) pairs on ONE route, at least two.
+    Between anchors the log is stretched to fit (corrects odometer error);
+    outside them the nearest segment's scale is extrapolated.
+    Returns (milepost, distance_in_log_miles_to_nearest_anchor).
+    """
+    a = sorted(anchors)
+    if len(a) < 2:
+        raise ValueError("need at least two anchors")
+    for i in range(len(a) - 1):
+        (l0, m0), (l1, m1) = a[i], a[i + 1]
+        if log_mi <= l1 or i == len(a) - 2:
+            if log_mi < l0 and i > 0:
+                continue
+            f = (log_mi - l0) / (l1 - l0)
+            near = min(abs(log_mi - l0), abs(log_mi - l1))
+            return m0 + f * (m1 - m0), near
+    raise AssertionError
 
 
 if __name__ == "__main__":

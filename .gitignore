@@ -1,0 +1,24 @@
+# Reference PDFs (copyrighted guidebooks; large)
+road_logs/
+
+# Downloaded GIS data: rebuild with scripts/fetch_arcgis_layer.py
+gis/
+
+# Generated lookup tables: rebuild with scripts/mp_geocode.py --build-csv
+milepost_lookup/
+
+# Python / editors
+__pycache__/
+*.pyc
+*.swp
+*~
+.DS_Store
+
+# Geologic-map API lookups (rebuildable)
+cache/
+
+# Test-case working files contain extracted source text (not for publication);
+# keep only each test case's README
+test_cases/**
+!test_cases/*/
+!test_cases/*/README.md
